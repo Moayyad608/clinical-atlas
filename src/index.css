@@ -1,0 +1,22 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+
+:root {
+  --bg: 244 247 247; --surface: 252 253 252; --ink: 27 42 65; --muted: 88 102 122; --line: 214 224 226;
+  --brand: 38 65 143; --accent: 198 47 47; --warn: 196 132 4; --ok: 22 128 74; --hi: 247 226 107;
+}
+.dark {
+  --bg: 10 16 26; --surface: 17 26 40; --ink: 226 233 245; --muted: 140 154 176; --line: 32 46 66;
+  --brand: 125 160 255; --accent: 255 112 100; --warn: 245 180 50; --ok: 74 200 130; --hi: 98 86 20;
+}
+html { scroll-behavior: smooth; }
+body { @apply bg-bg font-sans text-ink antialiased; }
+:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 4px; }
+.chart-paper {
+  background-image:
+    linear-gradient(rgb(var(--line) / .9) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .9) 1px, transparent 1px),
+    linear-gradient(rgb(var(--line) / .45) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .45) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.trace { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: trace 2.4s ease-out forwards; }
