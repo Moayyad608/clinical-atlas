@@ -3,11 +3,6 @@ import type { Figure } from '../figures/types'
 /** Extra teaching figures per module (ECG strips, time windows, decision trees). */
 export const FIGURES: Record<string, Figure[]> = {
   heart: [
-    { kind: 'ecg', title: 'Three rhythm strips to tell apart', strips: [
-      { variant: 'normal', label: 'Normal sinus beat', note: 'P wave, narrow QRS, flat ST segment, upright T wave.' },
-      { variant: 'stemi', label: 'STEMI', note: 'Convex (tombstone) ST elevation in contiguous leads, with reciprocal ST depression opposite.' },
-      { variant: 'pericarditis', label: 'Acute pericarditis', note: 'Diffuse concave ST elevation with PR depression and no reciprocal change.' }
-    ] },
     { kind: 'timeline', title: 'STEMI: clocks that matter', unit: 'min', max: 130, ticks: [0, 10, 30, 60, 90, 120], bars: [
       { from: 0, to: 10, label: 'ECG within 10 min', tone: 'info', row: 0 },
       { from: 0, to: 30, label: 'Lysis door-to-needle 30 min', tone: 'warn', row: 1 },
@@ -24,12 +19,6 @@ export const FIGURES: Record<string, Figure[]> = {
     ], note: 'Time is counted from the last time the patient was seen normal, not from discovery.' }
   ],
   kidneys: [
-    { kind: 'ecg', title: 'Hyperkalemia: what the ECG shows as potassium rises', strips: [
-      { variant: 'normal', label: 'Normal', note: 'Potassium 3.5 to 5.0 mmol/L.' },
-      { variant: 'peaked', label: 'Peaked T waves', note: 'Potassium about 5.5 to 6.5 mmol/L: tall, narrow, symmetric T waves.' },
-      { variant: 'wide', label: 'Wide QRS, flat P wave', note: 'Potassium above 7 mmol/L: PR prolongation, P waves vanish, QRS widens. Give IV calcium now.' },
-      { variant: 'sine', label: 'Sine wave', note: 'Pre-arrest rhythm: calcium, insulin with glucose and dialysis are urgent.' }
-    ] },
     { kind: 'decision', title: 'Oliguria: finding the compartment', root: {
       q: 'Is the bladder or ureter obstructed?', hint: 'Bladder scan above 300 mL or hydronephrosis on ultrasound.',
       options: [

@@ -2,8 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { modules } from '../data/organs'
 import { SYSTEMS } from '../data/systems'
-import { PlateSvg } from '../figures/PlateView'
-import { platesFor } from '../figures/plates'
+import { ModuleIcon } from './ModuleIcon'
 import { href, useTheme, type Route } from '../lib/router'
 import { search } from '../lib/search'
 
@@ -55,12 +54,11 @@ function Contents({ activeId, onNavigate }: { activeId?: string; onNavigate?: ()
             <p className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-muted">{s.label}</p>
             <ul>
               {list.map(m => {
-                const plate = platesFor(m.id)[0]
                 return (
                   <li key={m.id}>
                     <a href={href(m.id)} onClick={onNavigate} aria-current={activeId === m.id ? 'page' : undefined}
                       className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 ${activeId === m.id ? 'bg-brand/10 font-semibold text-ink' : 'text-ink/80 hover:bg-line/50'}`}>
-                      <span className="h-7 w-7 shrink-0 overflow-hidden rounded bg-surface ring-1 ring-line">{plate && <PlateSvg plate={plate} grid={false} />}</span>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-brand/10 text-brand"><ModuleIcon id={m.id} size={16} /></span>
                       {m.name}
                     </a>
                   </li>

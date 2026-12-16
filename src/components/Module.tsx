@@ -29,7 +29,7 @@ export function Module({ m, tab, sub }: { m: OrganClinicalModule; tab: TabId; su
         {tab === 'compare' && <Compare m={m} />}
         {tab === 'pearls' && <Pearls m={m} />}
         {tab === 'practice' && <Practice m={m} sub={sub} />}
-        {tab === 'images' && <Images m={m} />}
+        {tab === 'images' && <Images m={m} sub={sub} />}
         {tab === 'references' && <References m={m} />}
       </div>
     </article>

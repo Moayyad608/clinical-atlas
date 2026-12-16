@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { Hl } from '../lib/format'
-import { EcgStrip } from '../figures/Ecg'
 import { Decision, Timeline } from '../figures/Charts'
 import type { Figure } from '../figures/types'
 
@@ -25,7 +24,6 @@ export function FigureBlock({ fig }: { fig: Figure }) {
   return (
     <Panel>
       <h3 className="mb-4 font-serif text-lg text-ink">{fig.title}</h3>
-      {fig.kind === 'ecg' && <div className="grid gap-4 md:grid-cols-2">{fig.strips.map(s => <EcgStrip key={s.label} {...s} />)}</div>}
       {fig.kind === 'timeline' && <Timeline {...fig} />}
       {fig.kind === 'decision' && <Decision node={fig.root} />}
     </Panel>

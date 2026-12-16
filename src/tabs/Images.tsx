@@ -1,79 +1,54 @@
-import { useEffect, useMemo, useState } from 'react'
-import { ExternalLink, ImageOff } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ExternalLink } from 'lucide-react'
 import type { OrganClinicalModule } from '../types/clinical'
 import { H2 } from '../components/ui'
+import { ImageGrid, Lightbox, States } from '../components/Gallery'
+import { IMAGERY } from '../data/imagery'
+import { href } from '../lib/router'
+import { useImages } from '../lib/wiki'
 
-interface Img { title: string; thumb: string; page: string; license: string; author: string }
 const MODALITIES = [
-  { id: 'all', label: 'Everything', q: '' }, { id: 'ecg', label: 'ECG', q: 'ECG electrocardiogram' },
-  { id: 'xr', label: 'X-ray, CT, MRI', q: 'radiograph OR CT OR MRI' }, { id: 'us', label: 'Ultrasound', q: 'ultrasound' },
-  { id: 'path', label: 'Pathology, endoscopy', q: 'histology OR pathology OR endoscopy' }, { id: 'diagram', label: 'Diagrams', q: 'diagram OR illustration OR anatomy' }
+  { id: 'all', label: 'Everything', re: null }, { id: 'ecg', label: 'ECG', re: /ecg|ekg|electrocardio/i },
+  { id: 'xr', label: 'X-ray, CT, MRI', re: /x-?ray|radiograph|\bct\b|ct[ _-]|mri|tomograph|cxr|angiogra/i }, { id: 'us', label: 'Ultrasound', re: /ultraso|echo|sonogra/i },
+  { id: 'path', label: 'Pathology, endoscopy', re: /histo|patholog|micrograph|biops|endoscop|colonoscop|gross|specimen|stain|fundus|slit/i },
+  { id: 'diagram', label: 'Diagrams', re: /diagram|anatomy|illustration|scheme|schematic|\.svg|gray/i }
 ]
-const cache = new Map<string, Img[]>()
-const text = (html: string | undefined) => (html ? new DOMParser().parseFromString(html, 'text/html').body.textContent ?? '' : '')
 
-type Page = { index?: number; title: string; imageinfo?: { thumburl?: string; descriptionurl?: string; mime?: string; extmetadata?: Record<string, { value: string }> }[] }
-async function commons(q: string, signal: AbortSignal): Promise<Img[]> {
-  const hit = cache.get(q)
-  if (hit) return hit
-  const params = new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: `${q} filetype:bitmap|drawing`, gsrnamespace: '6', gsrlimit: '24', prop: 'imageinfo', iiprop: 'url|extmetadata|mime', iiurlwidth: '560' })
-  const r = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`, { signal })
-  if (!r.ok) throw new Error(String(r.status))
-  const j = (await r.json()) as { query?: { pages?: Record<string, Page> } }
-  const out = Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0)).flatMap(p => {
-    const i = p.imageinfo?.[0]
-    if (!i?.thumburl || !i.mime?.startsWith('image/')) return []
-    return [{ title: p.title.replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' '), thumb: i.thumburl, page: i.descriptionurl ?? '#', license: text(i.extmetadata?.LicenseShortName?.value) || 'See source', author: text(i.extmetadata?.Artist?.value).slice(0, 60) || 'Unknown author' }]
-  })
-  cache.set(q, out)
-  return out
-}
-
-export function Images({ m }: { m: OrganClinicalModule }) {
-  const topics = useMemo(() => [m.name, ...m.pathologies.map(p => p.name.replace(/\s*\(.*?\)/g, ''))], [m])
-  const [topic, setTopic] = useState(topics[1] ?? topics[0]), [mod, setMod] = useState('all')
-  const [items, setItems] = useState<Img[] | null>(null), [err, setErr] = useState(false)
-  const suffix = MODALITIES.find(x => x.id === mod)?.q ?? ''
-  const q = `${topic} ${suffix}`.trim()
-  useEffect(() => {
-    const ac = new AbortController()
-    setItems(null); setErr(false)
-    commons(q, ac.signal).then(setItems).catch(e => { if (e.name !== 'AbortError') setErr(true) })
-    return () => ac.abort()
-  }, [q])
-  const e = encodeURIComponent(q)
+export function Images({ m, sub }: { m: OrganClinicalModule; sub?: string }) {
+  const im = IMAGERY[m.id]
+  const topics = useMemo(() => [{ id: 'anatomy', label: 'Anatomy', titles: im.anatomy }, ...m.pathologies.map(p => ({ id: p.id, label: p.name.replace(/\s*\(.*?\)/g, ''), titles: im.topics[p.id] ?? [] }))], [m, im])
+  const topic = topics.find(t => t.id === sub) ?? topics[0]
+  const [mod, setMod] = useState('all'), [open, setOpen] = useState<number | null>(null)
+  const s = useImages(topic.titles)
+  const re = MODALITIES.find(x => x.id === mod)?.re
+  const shown = re ? s.images.filter(i => re.test(i.file) || re.test(i.caption)) : s.images
+  const q = encodeURIComponent(topic.label === 'Anatomy' ? m.name : topic.label)
+  const wiki = `https://en.wikipedia.org/wiki/${encodeURIComponent(topic.titles[0].replace(/ /g, '_'))}`
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
         <H2>Image atlas</H2>
-        <p className="max-w-2xl text-ink/80">Real radiographs, ECGs, slides and endoscopy pictures from Wikimedia Commons, searched live for the topic you pick. Every picture keeps its own licence and credit. For the full range, use the search links on the right.</p>
+        <p className="max-w-2xl text-ink/80">Diagrams, ECGs, radiographs, slides and endoscopy pictures pulled live from Wikipedia and Wikimedia Commons. Click a picture to enlarge it; its author and licence are shown there.</p>
       </div>
-      <div className="flex flex-wrap items-end gap-4">
-        <label className="text-sm"><span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted">Topic</span>
-          <select value={topic} onChange={ev => setTopic(ev.target.value)} className="rounded-lg border border-line bg-surface px-3 py-2">{topics.map(t => <option key={t}>{t}</option>)}</select></label>
-        <div role="group" aria-label="Image type" className="flex flex-wrap gap-2">
-          {MODALITIES.map(x => <button key={x.id} aria-pressed={mod === x.id} onClick={() => setMod(x.id)} className={`rounded-full border px-3 py-1.5 text-sm ${mod === x.id ? 'border-brand bg-brand text-bg' : 'border-line bg-surface text-ink/80'}`}>{x.label}</button>)}
-        </div>
-        <div className="ml-auto flex flex-wrap gap-3 text-sm text-brand">
-          <a className="inline-flex items-center gap-1 hover:underline" target="_blank" rel="noreferrer" href={`https://radiopaedia.org/search?lang=us&q=${e}&scope=all`}>Radiopaedia <ExternalLink size={12} /></a>
-          <a className="inline-flex items-center gap-1 hover:underline" target="_blank" rel="noreferrer" href={`https://commons.wikimedia.org/w/index.php?search=${e}&ns6=1`}>Wikimedia Commons <ExternalLink size={12} /></a>
-          <a className="inline-flex items-center gap-1 hover:underline" target="_blank" rel="noreferrer" href={`https://www.google.com/search?tbm=isch&q=${e}`}>Google Images <ExternalLink size={12} /></a>
-        </div>
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Topic">
+        {topics.map(t => <a key={t.id} role="tab" aria-selected={t.id === topic.id} href={href(m.id, 'images', t.id)} className={`rounded-full border px-3.5 py-1.5 text-sm ${t.id === topic.id ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-ink/80 hover:border-ink/50'}`}>{t.label}</a>)}
       </div>
-
-      {items === null && !err && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">{Array.from({ length: 6 }, (_, i) => <div key={i} className="h-56 animate-pulse rounded-xl bg-line/60" />)}</div>}
-      {err && <div className="flex items-start gap-3 rounded-xl border border-line bg-surface p-5 text-ink/80"><ImageOff className="shrink-0 text-muted" /><p>The pictures could not be loaded (you may be offline or the service is blocked). The search links above open the same search in your browser.</p></div>}
-      {items && items.length === 0 && <p className="rounded-xl border border-line bg-surface p-5 text-ink/80">No pictures matched this combination. Try Everything, or open one of the search links.</p>}
-      {items && items.length > 0 && (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map(i => (
-            <li key={i.page} className="overflow-hidden rounded-xl border border-line bg-surface">
-              <a href={i.page} target="_blank" rel="noreferrer" className="block aspect-[4/3] overflow-hidden bg-line/40"><img src={i.thumb} alt={i.title} loading="lazy" className="h-full w-full object-contain" /></a>
-              <div className="p-3 text-sm"><p className="line-clamp-2 text-ink">{i.title}</p><p className="mt-1 text-xs text-muted">{i.author}, {i.license}</p></div>
-            </li>
-          ))}
+      <div role="group" aria-label="Picture type" className="flex flex-wrap items-center gap-2">
+        {MODALITIES.map(x => <button key={x.id} aria-pressed={mod === x.id} onClick={() => setMod(x.id)} className={`rounded-full border px-3 py-1 text-sm ${mod === x.id ? 'border-brand bg-brand text-bg' : 'border-line bg-surface text-ink/80'}`}>{x.label}</button>)}
+        {s.status === 'ok' && <span className="ml-1 text-sm text-muted">{shown.length} of {s.images.length}</span>}
+      </div>
+      <States s={s.status === 'ok' && shown.length === 0 && s.images.length > 0 ? { status: 'ok', images: [] } : s} empty="No pictures of this type for this topic. Try Everything." />
+      {shown.length > 0 && <ImageGrid images={shown} onOpen={setOpen} />}
+      <div className="rounded-xl border border-line bg-surface p-4">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">More from official and reference sources</p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand">
+          <li><a className="inline-flex items-center gap-1 hover:underline" target="_blank" rel="noreferrer" href={`https://radiopaedia.org/search?lang=us&q=${q}&scope=all`}>Radiopaedia, radiology cases <ExternalLink size={12} /></a></li>
+          <li><a className="inline-flex items-center gap-1 hover:underline" target="_blank" rel="noreferrer" href={`https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=${q}`}>MedlinePlus (US National Library of Medicine) <ExternalLink size={12} /></a></li>
+          <li><a className="inline-flex items-center gap-1 hover:underline" target="_blank" rel="noreferrer" href={wiki}>Wikipedia article <ExternalLink size={12} /></a></li>
+          <li><a className="inline-flex items-center gap-1 hover:underline" target="_blank" rel="noreferrer" href={`https://commons.wikimedia.org/w/index.php?search=${q}&ns6=1`}>Wikimedia Commons <ExternalLink size={12} /></a></li>
         </ul>
-      )}
+      </div>
+      {open !== null && shown[open] && <Lightbox images={shown} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />}
     </div>
   )
 }

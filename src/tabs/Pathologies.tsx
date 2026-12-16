@@ -3,6 +3,7 @@ import type { OrganClinicalModule } from '../types/clinical'
 import { Bullets, H2, H3, Panel } from '../components/ui'
 import { Hl } from '../lib/format'
 import { href } from '../lib/router'
+import { TopicPictures } from '../components/Gallery'
 
 export function Pathologies({ m, sub }: { m: OrganClinicalModule; sub?: string }) {
   const p = m.pathologies.find(x => x.id === sub) ?? m.pathologies[0]
@@ -18,6 +19,11 @@ export function Pathologies({ m, sub }: { m: OrganClinicalModule; sub?: string }
       <section>
         <h2 className="font-serif text-3xl text-ink">{p.name}</h2>
         <p className="mt-2 max-w-3xl font-serif text-lg leading-relaxed text-ink/85">{p.definition}</p>
+      </section>
+
+      <section>
+        <H2>What it looks like</H2>
+        <TopicPictures key={p.id} moduleId={m.id} pathId={p.id} />
       </section>
 
       <section>

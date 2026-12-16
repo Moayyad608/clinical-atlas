@@ -1,27 +1,17 @@
-import { useState } from 'react'
 import { ArrowRight, Flag } from 'lucide-react'
 import type { OrganClinicalModule } from '../types/clinical'
-import { PlateView } from '../figures/PlateView'
-import { platesFor } from '../figures/plates'
+import { AnatomyGallery } from '../components/Gallery'
 import { FIGURES } from '../data/figures'
 import { FigureBlock, H2, H3, Panel, Bullets } from '../components/ui'
 import { Hl } from '../lib/format'
 import { href } from '../lib/router'
 
 export function Overview({ m }: { m: OrganClinicalModule }) {
-  const plates = platesFor(m.id), [pi, setPi] = useState(0)
   const first = m.bedside.steps[0].items
   const flags = first.find(i => i.startsWith('Red flags')) ?? first[first.length - 1]
   return (
     <div className="space-y-10">
-      <section aria-label="Anatomy">
-        {plates.length > 1 && (
-          <div role="tablist" className="mb-3 inline-flex rounded-full border border-line bg-surface p-1 text-sm">
-            {plates.map((p, i) => <button key={p.id} role="tab" aria-selected={i === pi} onClick={() => setPi(i)} className={`rounded-full px-3 py-1 ${i === pi ? 'bg-ink text-bg' : 'text-ink/80'}`}>{p.title}</button>)}
-          </div>
-        )}
-        {plates[pi] && <PlateView key={plates[pi].id} plate={plates[pi]} />}
-      </section>
+      <AnatomyGallery moduleId={m.id} />
 
       <section>
         <div className="flex items-start gap-3 rounded-xl border-2 border-accent/70 bg-accent/5 p-4">
