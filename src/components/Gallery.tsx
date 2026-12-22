@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, ImageOff, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Eye, ExternalLink, ImageOff, X } from 'lucide-react'
 import { IMAGERY } from '../data/imagery'
 import { href } from '../lib/router'
-import { useImages, useLead, type ImgState, type WikiImage } from '../lib/wiki'
+import { hasTopic, useTopicImages } from '../lib/topic'
+import { useLead, type ImgState, type WikiImage } from '../lib/wiki'
 import { ModuleIcon } from './ModuleIcon'
 
 const credit = (i: WikiImage) => [i.author, i.license].filter(Boolean).join(', ')
+const Look = ({ i, dark = false }: { i: WikiImage; dark?: boolean }) => i.lookFor ? (
+  <p className={`mt-1.5 flex gap-1.5 text-sm ${dark ? 'text-white' : 'text-ink'}`}><Eye size={15} className="mt-0.5 shrink-0 text-accent" /><span><strong className="font-semibold">Look for:</strong> {i.lookFor}</span></p>
+) : null
 
 export function Lightbox({ images, index, onClose, onIndex }: { images: WikiImage[]; index: number; onClose: () => void; onIndex: (i: number) => void }) {
   const img = images[index], closeBtn = useRef<HTMLButtonElement>(null)
@@ -30,8 +34,9 @@ export function Lightbox({ images, index, onClose, onIndex }: { images: WikiImag
         {images.length > 1 && <button aria-label="Next picture" onClick={() => onIndex((index + 1) % images.length)} className="absolute right-0 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"><ChevronRight /></button>}
       </div>
       <div className="mx-auto mt-3 max-w-3xl text-center text-sm text-white/90" onClick={e => e.stopPropagation()}>
-        <p className="font-medium">{img.file}</p>
-        {img.caption && <p className="mt-1 text-white/75">{img.caption}</p>}
+        {img.type && <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-white/60">{img.type}</p>}
+        <p className="font-medium">{img.caption || img.file}</p>
+        <div className="flex justify-center"><Look i={img} dark /></div>
         <p className="mt-1 text-white/60">{credit(img) || 'Wikimedia Commons'} <a className="ml-2 inline-flex items-center gap-1 text-white underline" href={img.page} target="_blank" rel="noreferrer">Source and licence <ExternalLink size={12} /></a></p>
       </div>
     </div>
@@ -40,7 +45,7 @@ export function Lightbox({ images, index, onClose, onIndex }: { images: WikiImag
 
 export function States({ s, empty = 'No pictures were found for this topic.' }: { s: ImgState; empty?: string }) {
   if (s.status === 'loading') return <div className="columns-2 gap-4 md:columns-3" aria-busy="true">{[170, 120, 210, 150, 190, 130].map((h, i) => <div key={i} className="mb-4 animate-pulse break-inside-avoid rounded-xl bg-line/60" style={{ height: h }} />)}</div>
-  if (s.status === 'error') return <div className="flex items-start gap-3 rounded-xl border border-line bg-surface p-5 text-ink/80"><ImageOff className="shrink-0 text-muted" /><p>The pictures could not be loaded. You may be offline, or Wikipedia is blocked on this network. The links to official sources below still work.</p></div>
+  if (s.status === 'error') return <div className="flex items-start gap-3 rounded-xl border border-line bg-surface p-5 text-ink/80"><ImageOff className="shrink-0 text-muted" /><p>The pictures could not be loaded. You may be offline, or Wikipedia is blocked on this network. The links to other sources below still work.</p></div>
   if (s.images.length === 0) return <p className="rounded-xl border border-line bg-surface p-5 text-ink/80">{empty}</p>
   return null
 }
@@ -53,16 +58,19 @@ export function ImageGrid({ images, onOpen }: { images: WikiImage[]; onOpen: (i:
           <button onClick={() => onOpen(i)} className="group block w-full overflow-hidden rounded-xl border border-line bg-white text-left shadow-sm transition hover:shadow-md" aria-label={`Open ${im.file}`}>
             <img src={im.thumb} alt={im.caption || im.file} width={im.w} height={im.h} loading="lazy" className="w-full transition duration-300 group-hover:scale-[1.02]" />
           </button>
-          <p className="mt-1.5 line-clamp-2 text-xs text-muted">{im.caption || im.file}</p>
+          <p className="mt-1.5 line-clamp-3 text-xs text-muted">
+            {im.type && <span className="mr-1.5 rounded bg-brand/10 px-1.5 py-0.5 font-semibold uppercase tracking-wide text-brand">{im.type}</span>}
+            {im.caption || im.file}
+          </p>
         </li>
       ))}
     </ul>
   )
 }
 
-/** Large picture with a thumbnail strip: the anatomy of the organ, taken from Wikipedia. */
+/** Large picture with a thumbnail strip: the anatomy of the organ (hand-picked pictures first). */
 export function AnatomyGallery({ moduleId }: { moduleId: string }) {
-  const s = useImages(IMAGERY[moduleId].anatomy)
+  const s = useTopicImages(moduleId, 'anatomy')
   const [sel, setSel] = useState(0), [open, setOpen] = useState(false)
   const imgs = s.images.slice(0, 14), cur = imgs[Math.min(sel, imgs.length - 1)]
   return (
@@ -73,7 +81,7 @@ export function AnatomyGallery({ moduleId }: { moduleId: string }) {
           <button onClick={() => setOpen(true)} className="block w-full overflow-hidden rounded-2xl border border-line bg-white" aria-label="Enlarge picture">
             <img src={cur.thumb} alt={cur.caption || cur.file} className="mx-auto max-h-[28rem] w-auto max-w-full object-contain" />
           </button>
-          <figcaption className="mt-2 text-sm text-muted"><span className="text-ink">{cur.caption || cur.file}</span> {credit(cur) && `(${credit(cur)})`}</figcaption>
+          <figcaption className="mt-2 text-sm text-muted"><span className="text-ink">{cur.caption || cur.file}</span> {credit(cur) && `(${credit(cur)})`}<Look i={cur} /></figcaption>
           <ul className="mt-3 flex gap-2 overflow-x-auto pb-2" aria-label="More anatomy pictures">
             {imgs.map((im, i) => (
               <li key={im.file} className="shrink-0">
@@ -90,11 +98,10 @@ export function AnatomyGallery({ moduleId }: { moduleId: string }) {
   )
 }
 
-/** A short row of pictures for one pathology, with a link to the full set. */
+/** A short row of pictures for one pathology (hand-picked first), with a link to the full set. */
 export function TopicPictures({ moduleId, pathId, limit = 6 }: { moduleId: string; pathId: string; limit?: number }) {
-  const titles = IMAGERY[moduleId].topics[pathId] ?? []
-  const s = useImages(titles), [open, setOpen] = useState<number | null>(null)
-  if (titles.length === 0) return null
+  const s = useTopicImages(moduleId, pathId), [open, setOpen] = useState<number | null>(null)
+  if (!hasTopic(moduleId, pathId)) return null
   const imgs = s.images.slice(0, limit)
   return (
     <div>
