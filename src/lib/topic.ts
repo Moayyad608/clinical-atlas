@@ -6,7 +6,6 @@ import { imagesFor, resolvePicks, type ImgState, type WikiImage } from './wiki'
 const same = (a: string, b: string) => a.toLowerCase().replace(/[ _]/g, '') === b.toLowerCase().replace(/[ _]/g, '')
 export const topicKey = (moduleId: string, key: string) => `${moduleId}/${key}`
 export const topicSources = (moduleId: string, key: string): SourcePage[] => PICKS[topicKey(moduleId, key)]?.sources ?? []
-export const hasTopic = (moduleId: string, key: string) => !!(PICKS[topicKey(moduleId, key)]?.commons.length || (key === 'anatomy' ? IMAGERY[moduleId]?.anatomy.length : IMAGERY[moduleId]?.topics[key]?.length))
 
 /** Pictures for one topic: the hand-picked ones first (in the editor's order), then the pictures of the matching Wikipedia articles. */
 export function useTopicImages(moduleId: string, key: string): ImgState {

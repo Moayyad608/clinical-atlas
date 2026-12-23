@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Eye, ExternalLink, ImageOff, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Eye, ExternalLink, ImageOff, X } from 'lucide-react'
 import { IMAGERY } from '../data/imagery'
-import { href } from '../lib/router'
-import { hasTopic, useTopicImages } from '../lib/topic'
 import { useLead, type ImgState, type WikiImage } from '../lib/wiki'
 import { ModuleIcon } from './ModuleIcon'
 
@@ -65,51 +63,6 @@ export function ImageGrid({ images, onOpen }: { images: WikiImage[]; onOpen: (i:
         </li>
       ))}
     </ul>
-  )
-}
-
-/** Large picture with a thumbnail strip: the anatomy of the organ (hand-picked pictures first). */
-export function AnatomyGallery({ moduleId }: { moduleId: string }) {
-  const s = useTopicImages(moduleId, 'anatomy')
-  const [sel, setSel] = useState(0), [open, setOpen] = useState(false)
-  const imgs = s.images.slice(0, 14), cur = imgs[Math.min(sel, imgs.length - 1)]
-  return (
-    <section aria-label="Anatomy pictures">
-      <States s={s} empty="No anatomy pictures were found." />
-      {s.status === 'ok' && cur && (
-        <figure>
-          <button onClick={() => setOpen(true)} className="block w-full overflow-hidden rounded-2xl border border-line bg-white" aria-label="Enlarge picture">
-            <img src={cur.thumb} alt={cur.caption || cur.file} className="mx-auto max-h-[28rem] w-auto max-w-full object-contain" />
-          </button>
-          <figcaption className="mt-2 text-sm text-muted"><span className="text-ink">{cur.caption || cur.file}</span> {credit(cur) && `(${credit(cur)})`}<Look i={cur} /></figcaption>
-          <ul className="mt-3 flex gap-2 overflow-x-auto pb-2" aria-label="More anatomy pictures">
-            {imgs.map((im, i) => (
-              <li key={im.file} className="shrink-0">
-                <button onClick={() => setSel(i)} aria-label={`Show ${im.file}`} aria-current={i === sel} className={`h-20 w-24 overflow-hidden rounded-lg border-2 bg-white ${i === sel ? 'border-brand' : 'border-line opacity-80 hover:opacity-100'}`}>
-                  <img src={im.thumb} alt="" loading="lazy" className="h-full w-full object-contain" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </figure>
-      )}
-      {open && <Lightbox images={imgs} index={Math.min(sel, imgs.length - 1)} onClose={() => setOpen(false)} onIndex={setSel} />}
-    </section>
-  )
-}
-
-/** A short row of pictures for one pathology (hand-picked first), with a link to the full set. */
-export function TopicPictures({ moduleId, pathId, limit = 6 }: { moduleId: string; pathId: string; limit?: number }) {
-  const s = useTopicImages(moduleId, pathId), [open, setOpen] = useState<number | null>(null)
-  if (!hasTopic(moduleId, pathId)) return null
-  const imgs = s.images.slice(0, limit)
-  return (
-    <div>
-      <States s={s} />
-      {imgs.length > 0 && <ImageGrid images={imgs} onOpen={setOpen} />}
-      {s.images.length > 0 && <a href={href(moduleId, 'images', pathId)} className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">All {s.images.length} pictures <ArrowRight size={14} /></a>}
-      {open !== null && <Lightbox images={imgs} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />}
-    </div>
   )
 }
 

@@ -3,12 +3,16 @@ import { ArrowRight, FlaskConical, HeartPulse, MessagesSquare, Siren, Stethoscop
 import type { OrganClinicalModule } from '../types/clinical'
 import { Bullets, H2, Panel } from '../components/ui'
 import { Hl } from '../lib/format'
+import { Beside, useArticles } from '../components/Beside'
+import { BEDSIDE } from '../data/sectionImages'
 
 const ICONS = [HeartPulse, MessagesSquare, Stethoscope, FlaskConical]
 
 export function Approach({ m }: { m: OrganClinicalModule }) {
   const [i, setI] = useState(0)
   const step = m.bedside.steps[i]
+  const titles = step.phase === 'Examine' ? BEDSIDE[m.id]?.[0] : step.phase === 'Test' ? BEDSIDE[m.id]?.[1] : undefined
+  const pics = useArticles(titles ?? []).slice(0, 2)
   return (
     <div className="space-y-10">
       <section>
@@ -26,6 +30,7 @@ export function Approach({ m }: { m: OrganClinicalModule }) {
             )
           })}
         </ol>
+        <Beside key={step.phase} images={titles ? pics : []}>
         <Panel>
           <p className="font-serif text-xl text-ink">{step.title}</p>
           <div className="mt-3"><Bullets items={step.items} /></div>
@@ -34,6 +39,7 @@ export function Approach({ m }: { m: OrganClinicalModule }) {
             <button disabled={i === m.bedside.steps.length - 1} onClick={() => setI(i + 1)} className="inline-flex items-center gap-1 rounded-full bg-ink px-4 py-1.5 text-bg disabled:opacity-40">Next <ArrowRight size={14} /></button>
           </div>
         </Panel>
+        </Beside>
       </section>
 
       <section>

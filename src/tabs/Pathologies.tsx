@@ -3,10 +3,14 @@ import type { OrganClinicalModule } from '../types/clinical'
 import { Bullets, H2, H3, Panel } from '../components/ui'
 import { Hl } from '../lib/format'
 import { href } from '../lib/router'
-import { TopicPictures } from '../components/Gallery'
+import { Beside, assign, useArticles } from '../components/Beside'
+import { PROCEDURES } from '../data/sectionImages'
+import { useTopicImages } from '../lib/topic'
 
 export function Pathologies({ m, sub }: { m: OrganClinicalModule; sub?: string }) {
   const p = m.pathologies.find(x => x.id === sub) ?? m.pathologies[0]
+  const topic = useTopicImages(m.id, p.id)
+  const pics = assign(topic.images, useArticles(PROCEDURES[`${m.id}/${p.id}`] ?? []))
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pathologies">
@@ -16,16 +20,14 @@ export function Pathologies({ m, sub }: { m: OrganClinicalModule; sub?: string }
         ))}
       </div>
 
-      <section>
-        <h2 className="font-serif text-3xl text-ink">{p.name}</h2>
-        <p className="mt-2 max-w-3xl font-serif text-lg leading-relaxed text-ink/85">{p.definition}</p>
-      </section>
+      <Beside key={`${p.id}-main`} images={pics.main}>
+        <section>
+          <h2 className="font-serif text-3xl text-ink">{p.name}</h2>
+          <p className="mt-2 max-w-3xl font-serif text-lg leading-relaxed text-ink/85">{p.definition}</p>
+        </section>
+      </Beside>
 
-      <section>
-        <H2>What it looks like</H2>
-        <TopicPictures key={p.id} moduleId={m.id} pathId={p.id} />
-      </section>
-
+      <Beside key={`${p.id}-mech`} images={pics.mech}>
       <section>
         <H2>Why the signs happen</H2>
         <ul className="space-y-2.5">
@@ -38,29 +40,36 @@ export function Pathologies({ m, sub }: { m: OrganClinicalModule; sub?: string }
           ))}
         </ul>
       </section>
+      </Beside>
 
       <section className="grid gap-4 md:grid-cols-2">
         <Panel><H3>Causes</H3><Bullets items={p.etiology} /></Panel>
         <Panel><H3>Who is at risk</H3><Bullets items={p.riskFactors} /></Panel>
       </section>
 
+      <Beside key={`${p.id}-dx`} images={pics.dx}>
       <section>
         <H2>Making the diagnosis</H2>
-        <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
           <Panel><H3>Criteria</H3><Bullets items={p.diagnostics.criteria} /></Panel>
           <Panel className="border-hi bg-hi/10"><H3>Numbers</H3><Bullets items={p.diagnostics.cutoffs} /></Panel>
         </div>
         <p className="mt-4 rounded-xl border-l-4 border-ok bg-ok/10 px-4 py-3"><strong>Gold standard:</strong> <Hl text={p.diagnostics.goldStandard} /></p>
       </section>
+      </Beside>
 
+      <Beside key={`${p.id}-tx`} images={pics.tx}>
       <section>
         <H2>Treatment</H2>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 xl:grid-cols-3">
           <Panel className="border-t-4 border-t-accent"><p className="mb-3 flex items-center gap-2 font-serif text-lg"><Siren size={18} className="text-accent" />First hour</p><Bullets items={p.management.acute} tone="accent" /></Panel>
           <Panel className="border-t-4 border-t-brand"><p className="mb-3 flex items-center gap-2 font-serif text-lg"><Pill size={18} className="text-brand" />Definitive therapy</p><Bullets items={p.management.definitive} /></Panel>
           <Panel className="border-t-4 border-t-warn"><p className="mb-3 flex items-center gap-2 font-serif text-lg"><Scissors size={18} className="text-warn" />Procedures and surgery</p><Bullets items={p.management.interventional} /></Panel>
         </div>
       </section>
+      </Beside>
+
+      <a href={href(m.id, 'images', p.id)} className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">All pictures for this disease <ArrowRight size={14} /></a>
     </div>
   )
 }
