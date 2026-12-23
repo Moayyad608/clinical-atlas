@@ -86,6 +86,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
             <span className="hidden sm:inline">Clinical Reasoning Atlas</span>
           </a>
           <div className="flex flex-1 justify-center"><SearchBox /></div>
+          <a href="./room.html" className="whitespace-nowrap rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-bg">Patient room</a>
           <button onClick={toggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} className="rounded-md p-2 text-muted hover:text-ink">{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
         </div>
       </header>
