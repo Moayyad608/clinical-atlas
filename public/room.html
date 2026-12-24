@@ -27,9 +27,9 @@ section{border-radius:22px;box-shadow:0 18px 50px #0000001f}.head{background:lin
 button.l1{border-color:#d99a1f;background:#d99a1f22}button.l2{border-color:var(--acc);background:#2563c933;font-weight:600}
 h2::before{content:"";display:inline-block;width:5px;height:15px;border-radius:5px;background:linear-gradient(var(--acc),#7c4dff);margin-right:8px;vertical-align:-2px}
 </style></head><body><main>
-<a class="full" style="color:var(--acc)" href="./index.html">← Back to the Atlas</a><nav class="full row" id="topics" aria-label="Complaints"></nav><section class="full head"><svg viewBox="0 0 80 80" role="img" aria-label="Patient"><circle id="face" cx="40" cy="40" r="34"/><g stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"><path id="eyes"/><path id="mouth"/></g><g id="sweat" fill="#5ab4f0"><path d="M66 20q7 10 0 12q-7-2 0-12M12 30q5 8 0 9q-5-1 0-9"/></g></svg><div><h1 id="who"></h1><small id="say"></small></div><div style="flex:none;text-align:right"><small id="rec"></small><br><button id="snd">Sound off</button></div></section>
+<a class="full" style="color:var(--acc)" href="./index.html">← Back to the Atlas</a><nav class="full row" id="bar" aria-label="Modes"></nav><nav class="full row" id="topics" aria-label="Complaints"></nav><section class="full head"><svg viewBox="0 0 80 80" role="img" aria-label="Patient"><circle id="face" cx="40" cy="40" r="34"/><g stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"><path id="eyes"/><path id="mouth"/></g><g id="sweat" fill="#5ab4f0"><path d="M66 20q7 10 0 12q-7-2 0-12M12 30q5 8 0 9q-5-1 0-9"/></g></svg><div><h1 id="who"></h1><small id="say"></small></div><div style="flex:none;text-align:right"><small id="rec"></small><br><button id="snd">Sound off</button></div></section>
 <section class="mon full"><div class="v"><span>HR<b id="hr"></b></span><span>BP<b id="bp"></b></span><span>SpO₂<b id="ox"></b></span><span>RR<b id="rr"></b></span><span>MIN<b id="t"></b></span></div><canvas id="c" width="900" height="90"></canvas></section>
-<section><div class="tabs" id="tabs"></div><div class="acts" id="acts"></div><h2>Chart</h2><div id="log" aria-live="polite"></div></section>
+<section><div class="tabs" id="tabs"></div><div class="acts" id="acts"></div><h2>Chart</h2><div id="pics"></div><div id="log" aria-live="polite"></div></section>
 <section><h2>Your differential</h2><div id="map"></div><small>Tap to mark: possible → likely. Nothing is scored until you commit.</small><button class="on" style="width:100%;margin-top:12px" onclick="commit()">Commit: diagnose and manage</button></section>
 <section class="full" id="end" hidden></section></main>
 <script>
@@ -184,25 +184,25 @@ let cur=0;function topic(n){cur=n;({D,A,P}=C[n]);i=-1;start()}
 const OK=["1.3", "2.1", "3.1", "3.5", "4.1", "4.2", "11.1", "12.1", "12.2", "13.1", "13.2", "13.3", "14.1", "14.5", "16.1", "16.2", "16.4", "17.2", "19.1", "19.3", "19.4"];
 const $=i=>document.getElementById(i);let p,i=-1,t,v,used,score,tab,done,sound=false,au,rec={w:0,n:0};
 try{rec=JSON.parse(localStorage.getItem('bay3'))||rec}catch(e){}
-function start(){i=i<0?Math.random()*P.length|0:(i+1+(Math.random()*(P.length-1)|0))%P.length;p=P[i];t=0;v=[...p.v];used=[];mine=D.map(()=>0);order=[];dxPick=-1;tab='Ask';done=false;$('log').innerHTML='';$('end').hidden=true;$('topics').innerHTML=C.map((c,n)=>`<button class="${n==cur?'on':''}" onclick="topic(${n})">${c.n}</button>`).join('');$('who').textContent=p.who+' · '+C[cur].n.toLowerCase();$('say').textContent=p.line;draw()}
+function start(){i=force!=null?force:i<0?Math.random()*P.length|0:(i+1+(Math.random()*(P.length-1)|0))%P.length;force=null;p=P[i];t=0;v=[...p.v];used=[];mine=D.map(()=>0);order=[];dxPick=-1;tab='Ask';done=false;$('log').innerHTML='';$('end').hidden=true;$('topics').innerHTML=C.map((c,n)=>`<button class="${n==cur?'on':''}" onclick="topic(${n})">${c.n}</button>`).join('');$('who').textContent=p.who+' · '+C[cur].n.toLowerCase();$('say').textContent=p.line;draw()}
 function say(x,c){const e=document.createElement('p');e.className=c||'';e.textContent=x;$('log').prepend(e)}
 function act(k){const a=A[k],f=p.f[k],bad=p.bad[k];used.push(k);t+=a[2];
 let x=f?f[0]:a[3]||'Done.';if(bad){x=bad;v[1]-=40;v[0]+=k=='gtn'?-10:20}else if(k=='flu'){v[1]+=p.dx==0?16:4}
 say(a[1]+': '+x,'');
-if(p.urg&&t>25&&!used.includes('late')){used.push('late');v[1]-=18;v[2]-=4;say('The patient is getting worse while you wait.','bad')}
 if(k=='ecg'||(k=='v4'&&f))strip(k);
 if(t>=75)commit();draw()}
 // schematic strips: lead name and ST shift
 function strip(k){const L=k=='v4'?[['V4R',1]]:p.dx==0?[['II',1],['III',1],['aVF',1],['aVL',-1]]:p.dx==3?[['I',.7],['II',.8],['aVF',.7],['aVR',-.7]]:[['I',0],['II',0],['III',0]];
 const e=document.createElement('p');e.innerHTML=L.map(([n,s])=>{const y=30-s*9;let d='M26 30';for(let j=0;j<4;j++){d+=`h18q6-8 12 0h8l3 4 4-26 5 28 3-6V${y}q14 ${s>0?-12:s<0?2:0} 24 0q8 ${s?0:-9} 16 ${30-y}h6`}return `<svg viewBox="0 0 420 46" width="100%"><text x="0" y="18" font-size="11" fill="currentColor">${n}</text><path d="${d}" fill="none" stroke="var(--bad)" stroke-width="1.5"/></svg>`}).join('');$('log').prepend(e)}
-function commit(){done=true;const e=$('end');e.hidden=false;
-e.innerHTML='<h2>1. Your final diagnosis</h2><div class="acts">'+D.map((d,n)=>`<button class="${n==dxPick?'on':''}" onclick="dxPick=${n};commit()">${d}</button>`).join('')+'</div>';
-if(dxPick>=0){const S=p.s.concat(p.T),mix=[5,2,7,0,4,3,6,1];e.innerHTML+='<h2>2. Manage: tap the steps you would do, in order</h2>'+mix.map(n=>`<button class="opt ${order.includes(n)?'l2':''}" onclick="pick(${n})">${S[n]}<b>${order.includes(n)?order.indexOf(n)+1:''}</b></button>`).join('')+`<button class="on" onclick="finish()" ${order.length?'':'disabled'}>Submit plan</button>`}draw()}
+function commit(){done=true;const e=$('end'),first=e.hidden;e.hidden=false;
+e.innerHTML='<h2>1. Your final diagnosis</h2><div class="acts">'+D.map((d,n)=>`<button class="${n==dxPick?'on':''}" onclick="choose(${n})">${d}</button>`).join('')+'</div>';
+if(dxPick>=0){const S=p.s.concat(p.T),mix=MIX;e.innerHTML+='<h2>2. Manage: tap the steps you would do, in order</h2>'+mix.map(n=>`<button class="opt ${order.includes(n)?'l2':''}" onclick="pick(${n})">${S[n]}<b>${order.includes(n)?order.indexOf(n)+1:''}</b></button>`).join('')+`<button class="on" onclick="finish()" ${order.length?'':'disabled'}>Submit plan</button>`}draw();if(first)e.scrollIntoView({behavior:'smooth'})}
+function choose(n){dxPick=n;commit();$('end').querySelectorAll('h2')[1].scrollIntoView({behavior:'smooth'})}
 function pick(n){order=order.includes(n)?order.filter(x=>x!=n):[...order,n];commit()}
 function finish(){const S=p.s.concat(p.T),good=order.filter(n=>n<4),traps=order.filter(n=>n>3),seq=good.filter((n,k)=>n==k).length,harm=used.filter(k=>p.bad[k]),dx=dxPick==p.dx;
 const pts=Math.max(0,(dx?30:0)+good.length*8+seq*4+(used.includes(cur?'x':'ecg')?6:0)+(t<=20?6:0)+(mine[p.dx]==2?10:0)-traps.length*12-harm.length*20);
-rec.n++;if(pts>=70)rec.w++;try{localStorage.setItem('bay3',JSON.stringify(rec))}catch(e){}const s=p.src||['PubMed search: '+D[p.dx]+' guideline','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(D[p.dx]+' guideline')];
-const rv=OK.includes((cur+1)+'.'+(C[cur].P.indexOf(p)+1));$('end').innerHTML=`<p><small>${rv?'AI-checked against a source. Awaiting doctor review.':'Not yet verified. Awaiting doctor review.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Expert sequence</h2><ol style="padding-left:20px">${S.slice(0,4).map((x,n)=>`<li>${order.includes(n)?'✓':'✗'} ${x}</li>`).join('')}</ol><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="start()">Next patient</button></p>`;draw()}
+last=Math.min(100,pts);rec.n++;if(pts>=70)rec.w++;try{localStorage.setItem('bay3',JSON.stringify(rec))}catch(e){}const s=p.src||['PubMed search: '+D[p.dx]+' guideline','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(D[p.dx]+' guideline')];
+const rv=OK.includes((cur+1)+'.'+(C[cur].P.indexOf(p)+1));$('end').innerHTML=`<p><small>${rv?'AI-checked against a source. Awaiting doctor review.':'Not yet verified. Awaiting doctor review.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Expert sequence</h2><ol style="padding-left:20px">${S.slice(0,4).map((x,n)=>`<li>${order.includes(n)?'✓':'✗'} ${x}</li>`).join('')}</ol><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="next()">Next patient</button></p>`;draw()}
 function draw(){['hr','bp','ox','rr'].forEach((id,n)=>$(id).textContent=n==1?v[1]+'/'+Math.round(v[1]*.6):n==2?v[2]+'%':v[n==0?0:3]);$('t').textContent=t;
 const sick=v[1]<95||v[2]<92;$('bp').className=v[1]<95?'alarm':'';$('ox').className=v[2]<92?'alarm':'';
 $('face').setAttribute('fill',sick?'#c9c3bd':'#e8b894');$('eyes').setAttribute('d',sick?'M24 34h9M47 34h9':'M27 33v3M53 33v3');$('mouth').setAttribute('d','M28 58q12-9 24 0');$('sweat').style.display=sick?'':'none';
@@ -214,5 +214,42 @@ $('snd').onclick=()=>{sound=!sound;au=au||new AudioContext();$('snd').textConten
 const g=$('c').getContext('2d');let x=0,ph=0,py=62;const w=(u,a,m,s)=>a*Math.exp(-(((u-m)/s)**2));
 setInterval(()=>{for(let n=0;n<4;n++){const o=ph;ph=(ph+v[0]/9000)%1;if(sound&&o<.3&&ph>=.3){const s=au.createOscillator(),k=au.createGain();s.frequency.value=v[2]<92?520:760;k.gain.value=.04;s.connect(k).connect(au.destination);s.start();s.stop(au.currentTime+.07)}
 const y=62-(w(ph,7,.15,.035)-w(ph,6,.27,.012)+w(ph,46,.3,.012)-w(ph,11,.33,.012)+w(ph,11,.55,.06));g.clearRect(x,0,14,90);g.strokeStyle='#5cf2a5';g.lineWidth=2;g.beginPath();g.moveTo(x,py);g.lineTo(x+1.5,y);g.stroke();py=y;x=(x+1.5)%900}},27);
-start();
+const WHY={
+'1.1':['Nitrates drop preload; an infarcted right ventricle needs it.','Do not delay reperfusion for a biomarker when the ECG is diagnostic.','Primary PCI is preferred when available in time.','He is bradycardic and hypotensive.'],
+'1.2':['Antithrombotics worsen bleeding from a torn aorta.','Vasodilating first causes reflex tachycardia and more shear.','Lysis in dissection can be fatal.','There is no coronary occlusion to treat.'],
+'1.3':['Antiplatelets do not treat venous clot.','Lysis is kept for haemodynamic failure.','Large volumes strain a failing right ventricle.','Do not leave a likely PE untreated while waiting.'],
+'1.4':['Steroids raise the risk of recurrence.','No clot to lyse; risk of bleeding into the pericardium.','Heparin can turn an effusion haemorrhagic.','The diffuse ECG pattern is not a single artery occlusion.'],
+'1.5':['Nothing points to a coronary occlusion.','Radiation and contrast without an indication.','Bleeding risk with no benefit.','Cardiac causes must be excluded first.'],
+'2.1':['Sedation suppresses breathing in a tiring patient.','A normal CO2 here means exhaustion.','Most attacks are not bacterial.','Life-threatening asthma needs admission.'],
+'2.2':['Too much oxygen raises CO2 in retainers.','Sedation worsens hypercapnia.','Acidosis needs rechecking within an hour or so.','Fluid does not help and may overload.'],
+'2.3':['Delay for imaging can cause arrest.','He is too unstable to leave for a scan.','Positive pressure enlarges the tension.','Obstructive shock progresses quickly.'],
+'2.4':['He is already overloaded.','Lying flat increases venous return.','Do not start one during acute decompensation.','Negative inotrope that worsens heart failure.'],
+'2.5':['Take cultures, but never delay treatment for results.','The problem is infection, not overload.','Misses hypoxia and sepsis.','Sedation depresses breathing.']};
+let force=null,exam=null,last=0,MIX=[0,1,2,3,4,5,6,7],PR={};
+try{PR=JSON.parse(localStorage.getItem('bay3p'))||{}}catch(e){}
+const id=()=>(cur+1)+'.'+(i+1),go=(c,j)=>{force=j;topic(c)};
+const due=()=>Object.keys(PR).filter(k=>PR[k].s<70&&PR[k].due<=Date.now());
+const _start=start;start=function(){MIX=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5);_start();$('pics').innerHTML='';bar()};
+const _draw=draw;draw=function(){_draw();if(exam){$('who').textContent=p.who+' · question '+(exam.n+1)+'/20';$('topics').style.display='none'}else $('topics').style.display=''};
+// the patient changes with time and with your plan
+const _act=act;act=function(k){const before=Math.floor(t/8);_act(k);const n=Math.floor(t/8)-before;if(p.urg&&n>0){v[1]-=5*n;v[0]+=4*n;v[2]-=n;say('While you wait, the patient looks worse.','bad');draw()}
+if(k in MOD)pic(k)};
+const _finish=finish;finish=function(){const good=order.filter(n=>n<4).length,traps=order.filter(n=>n>3).length;
+if(traps||good<2){v[1]-=12*(traps||1);v[2]-=3*(traps||1);v[0]+=12}else if(good>2){v=[Math.round((v[0]+80)/2),Math.round((v[1]+120)/2),Math.min(99,v[2]+4),Math.round((v[3]+16)/2)]}
+_finish();const S=p.s.concat(p.T),w=WHY[id()];
+$('end').insertAdjacentHTML('beforeend',`<p><b>Patient response:</b> ${traps?'worse after a harmful step.':good>2?'improving.':'not improving: key steps are missing.'}</p>`+(w?'<h2>Why each trap is wrong</h2>'+S.slice(4).map((x,n)=>`<p style="margin:6px 0"><b>${order.includes(n+4)?'✗ you chose · ':''}${x}</b><br><small>${w[n]}</small></p>`).join(''):''));
+PR[id()]={s:last,due:Date.now()+(last<70?2:7)*864e5};try{localStorage.setItem('bay3p',JSON.stringify(PR))}catch(e){}
+if(exam)exam.scores.push(last);bar()};
+function next(){scrollTo(0,0);if(exam){exam.n++;if(exam.n>=20)return result();go(...exam.q[exam.n])}else start()}
+function startExam(){const all=[];C.forEach((c,k)=>c.P.forEach((q,j)=>all.push([k,j])));all.sort(()=>Math.random()-.5);exam={q:all.slice(0,20),n:0,scores:[],end:Date.now()+40*60e3};go(...exam.q[0])}
+function result(){const s=exam.scores;exam=null;bar();$('topics').style.display='';$('end').hidden=false;$('end').innerHTML=`<h2>Exam result: ${Math.round(s.reduce((a,b)=>a+b,0)/20)}%</h2><p>Answered ${s.length}/20 · passed cases ${s.filter(x=>x>=70).length}</p>`;$('end').scrollIntoView()}
+function progress(){$('end').hidden=false;$('end').innerHTML='<h2>Your progress</h2>'+C.map((c,k)=>{const r=c.P.map((q,j)=>PR[(k+1)+'.'+(j+1)]).filter(Boolean),a=r.length?Math.round(r.reduce((x,y)=>x+y.s,0)/r.length):0;return `<div class="d"><span>${c.n}<b>${r.length?a+'% · '+r.length+'/5'+(a<70?' · weak':''):'not tried'}</b></span><i style="width:${a}%"></i></div>`}).join('');$('end').scrollIntoView()}
+function review(){const k=due()[0];if(!k)return;exam=null;const [c,j]=k.split('.').map(x=>x-1);go(c,j)}
+function bar(){$('bar').innerHTML=exam?`<b id="left"></b><button onclick="exam=null;start()">Leave exam</button>`:`<button onclick="startExam()">Exam: 20 cases</button><button onclick="progress()">My progress</button><button onclick="review()" ${due().length?'':'disabled'}>Review (${due().length})</button>`}
+setInterval(()=>{if(exam&&$('left')){const s=Math.max(0,Math.round((exam.end-Date.now())/1000));$('left').textContent='Time left '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)result()}},1000);
+// reference pictures from Wikipedia, only when the file name matches the test
+const MOD={ecg:/ecg|ekg|electrocardio/i,cxr:/x-?ray|radiograph|cxr/i,ct:/\bct\b|ct[_ .-]|tomograph/i,echo:/echocardio|ultraso/i,u:/ultraso|sonogra|echo/i,c:/x-?ray|radiograph|\bct\b|ct[_ .-]|\bmri\b/i,z:/ecg|ekg|endoscop|smear|micrograph|crystal/i};
+async function pic(k){const at=id(),name=D[p.dx];try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(name.replace(/ /g,'_'))+'?redirect=true');const m=(await r.json()).items.find(x=>x.type=='image'&&x.srcset&&MOD[k].test(x.title));
+if(m&&at==id())$('pics').insertAdjacentHTML('beforeend',`<figure style="margin:8px 0"><img alt="Reference example" style="max-width:100%;border-radius:10px;background:#fff" src="https:${m.srcset[0].src.replace(/^https:/,'')}"><figcaption><small>${A[k][1]}: a reference example from Wikipedia, not this patient. <a style="color:var(--acc)" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/${encodeURIComponent(m.title)}">Source and licence</a></small></figcaption></figure>`)}catch(e){}}
+topic(0);
 </script></body></html>
