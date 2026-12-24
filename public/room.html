@@ -464,6 +464,32 @@ Object.assign(WHY,{
 [16,4,'Royal Children’s Hospital Melbourne: meningococcal disease','https://www.rch.org.au/clinicalguide/guideline_index/Acute_Meningococcal_Disease/'],
 [4,0,'NICE NG126: ectopic pregnancy','https://www.nice.org.uk/guidance/NG126/chapter/management-of-tubal-ectopic-pregnancy']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
 C[4].P[0].s[4]='Check rhesus status; anti-D depends on gestation and current local policy';
+[[16,1,1,'Royal Children’s Hospital Melbourne: croup','https://www.rch.org.au/clinicalguide/guideline_index/croup_laryngotracheobronchitis/'],
+[16,2,1,'Royal Children’s Hospital Melbourne: febrile seizure','https://www.rch.org.au/clinicalguide/guideline_index/Febrile_seizure/'],
+[17,3,1,'WHO 2025: postpartum haemorrhage guidelines','https://www.who.int/news/item/05-10-2025-global-health-agencies-issue-new-recommendations-to-help-end-deaths-from-postpartum-haemorrhage'],
+[17,2,1,'NHS Scotland (GGC): antepartum haemorrhage','https://www.rightdecisions.scot.nhs.uk/ggc-primary-care/maternity/maternity-clinical-guidelines/antepartum-haemorrhage-aph-1036'],
+[17,1,0,'South Eastern Sydney Health: antepartum haemorrhage (older local procedure)','https://www.seslhd.health.nsw.gov.au/sites/default/files/documents/antepartumhaem19.pdf']].forEach(([k,j,ok,n,u])=>{const c=C[k].P[j];c.src=[n,u];if(ok)c.chk=1});
+{const c=C[17].P[3];c.s=[...c.s,'Examine the genital tract for tears and retained tissue'];c.pr=[1,1,1,3,2]}
+[[6,2,'AHA/ASA 2026 acute ischaemic stroke guideline','https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-/top-things-to-know'],
+[12,2,'Review of the 2024 ADA/JBDS hyperglycaemic crisis consensus','https://www.ccjm.org/content/92/3/152'],
+[5,1,'Gloucestershire Hospitals NHS: hyperkalaemia','https://www.gloshospitals.nhs.uk/documents/2045/Inpatient_Hyperkalemia_Management_March_2023_W4sAT5O.pdf'],
+[0,1,'ACC summary of the 2022 ACC/AHA aortic guideline','https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+{const c=C[5].P[1];c.s=[...c.s,'Nebulised salbutamol'];c.pr=[...c.pr,2]}
+[[6,1,'GPnotebook summary of NICE NG240: steroids in meningitis','https://gpnotebook.com/pages/infectious-disease/corticosteroid-therapy-in-bacterial-meningitis'],
+[2,2,'Gloucestershire Hospitals NHS: paracetamol overdose','https://www.gloshospitals.nhs.uk/documents/5634/Guideline_for_paracetamol_OD_amended5.docx'],
+[4,1,'WSES Bologna guidelines: adhesive small bowel obstruction','https://pmc.ncbi.nlm.nih.gov/articles/PMC6006983'],
+[4,4,'ACOG Committee Opinion 783: adnexal torsion','https://pubmed.ncbi.nlm.nih.gov/31348225/']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+C[6].P[1].fu[1]+=' Routine dexamethasone is not given for meningococcal disease.';
+[[4,2,'WSES Jerusalem guidelines: acute appendicitis','https://pmc.ncbi.nlm.nih.gov/articles/PMC9888346/table/Tab1'],
+[5,0,'BAUS 2018: acute ureteric colic','https://www.baus.org.uk/_userfiles/pages/files/Publications/Acute%20ureteric%20colic%202018.pdf'],
+[7,0,'BAUS trainee summary of the GIRFT cauda equina pathway','https://www.baus.org.uk/trainees/cauda_equina_syndrome.aspx'],
+[7,1,'BAUS trainee summary: spinal cord compression','https://www.baus.org.uk/trainees/cauda_equina_syndrome.aspx'],
+[11,4,'NHS Scotland: inpatient hypoglycaemia in adults','https://www.rightdecisions.scot.nhs.uk/media/avanf1ld/tam530-hypo.pdf']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[8,0,'BMJ Best Practice: epiglottitis','https://bestpractice.bmj.com/topics/en-us/452/management-approach'],
+[9,0,'PHSA (British Columbia): splenic injury recommendations','https://phsa.ca/health-professionals/clinical-resources/stan-clinical-practice-guidelines/spleen-summary-of-recommendations'],
+[10,1,'Resuscitation Council UK 2026: adult tachyarrhythmia algorithm','https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf'],
+[10,2,'Resuscitation Council UK 2026: adult tachyarrhythmia algorithm','https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf'],
+[13,0,'NICE NG158: venous thromboembolic diseases','https://www.nice.org.uk/guidance/ng158/chapter/recommendations']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
 const ATLAS=[['heart'],['lungs'],['liver'],['stomach'],['intestines'],['kidneys'],['brain'],['spine'],['headneck'],['spleen'],['heart'],['brain'],['brain'],[''],['intestines'],[''],[''],[''],[''],['']];
 const CHEST=['heart/pathologies/acs','heart/pathologies/dissection','lungs/pathologies/pe','heart/pathologies/pericarditis','stomach/overview'];
 const _f2=finish;finish=function(){const K=p.s.length,first=used.findIndex(k=>A[k][0]=='Treat'),tested=used.findIndex(k=>A[k][0]=='Test'),w=[];
