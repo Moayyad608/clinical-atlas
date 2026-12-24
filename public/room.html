@@ -247,6 +247,22 @@ const commitHide=()=>{const e=$('end');e.hidden=true;e.innerHTML=''};
 [[1,1,2,3],null,'She is pregnant. What changes?','Use weight-based LMWH. Avoid DOACs and warfarin. Imaging is still done when needed.'],
 [[1,2,2,2],['Gastric protection with the NSAID',2],'Troponin comes back raised. What changes?','Think of myocardial involvement: admit, assess ventricular function, consider cardiac MRI, restrict exercise.'],
 [[1,2,3,2],null,'He now has weight loss and difficulty swallowing. What changes?','These are alarm features: arrange endoscopy instead of only a trial of acid suppression.']].forEach(([pr,add,q,an],j)=>{const c=C[0].P[j];c.pr=pr;c.fu=[q,an];if(add){c.s=[...c.s,add[0]];c.pr=[...pr,add[1]]}});
+[[[1,1,1,2],['Reassess peak flow and SpO₂ often',3],'She becomes drowsy and the chest goes quiet. What changes?','This is life-threatening: call ICU now and prepare for intubation.',['GINA 2026 summary of changes (ERJ)','https://publications.ersnet.org/content/erj/early/2026/10/29/1399300302304-2026']],
+[[1,1,2,3],['Repeat the blood gas after starting oxygen',2],'He is drowsy and cannot protect his airway. What changes?','Non-invasive ventilation is unsafe: get urgent ICU help for intubation, if that fits his wishes.',['GOLD 2026 report','https://goldcopd.org/wp-content/uploads/2025/12/GOLD-REPORT-2026-v1.3-8Dec2025_WMV.pdf']],
+[[1,1,2,3],null,'The needle does not relieve him. What changes?','Do an immediate open (finger) thoracostomy, then place the chest drain.'],
+[[1,2,2,2],['ECG and troponin to find the trigger',2],'His blood pressure falls to 80 systolic. What changes?','Stop nitrates: this is cardiogenic shock. Get senior and cardiac help for inotropes or vasopressors.',['2022 AHA/ACC/HFSA heart failure guideline','https://pubmed.ncbi.nlm.nih.gov/35379503/']],
+[[1,2,2,2],null,'She has a severe penicillin allergy. What changes?','Choose a non-penicillin regimen from local policy, and do not delay the first dose.',['ATS 2025 pneumonia guideline (news summary)','https://www.eurekalert.org/news-releases/1105608']]].forEach(([pr,x,q,an,src],j)=>{const c=C[1].P[j];c.pr=x?[...pr,x[1]]:pr;if(x)c.s=[...c.s,x[0]];c.fu=[q,an];if(src)c.src=src});
+Object.assign(WHY,{
+'3.1':['Septic cholangitis needs IV treatment in hospital.','Leaves the infected, blocked duct undrained.','Does not treat obstruction or sepsis.','Fever will not settle without drainage.'],
+'3.2':['Infection can progress to gangrene or perforation.','Risk of pancreatitis with no duct stone.','Delay brings repeat attacks and complications.','Fat triggers gallbladder contraction and pain.'],
+'3.3':['Delay loses liver that the antidote could protect.','Sedation hides encephalopathy.','She can deteriorate fast and needs inpatient care.','It hides the INR trend, a key prognostic marker.'],
+'3.4':['Uncomplicated colic can be planned electively.','No sign of infection.','No evidence of a duct stone; ERCP has real risks.','Invasive and does not answer the question.'],
+'3.5':['Without duct obstruction or cholangitis it adds risk only.','They do not prevent infection in sterile pancreatitis.','Under-filling worsens organ injury.','Early feeding protects the gut.'],
+'4.1':['NSAIDs worsen ulcer bleeding.','Cannot treat the bleed and obscures endoscopy.','Over-transfusion can increase rebleeding.','Early endoscopy finds and stops the source.'],
+'4.2':['Volume raises portal pressure and bleeding.','A restrictive target lowers rebleeding risk.','NSAIDs increase bleeding and harm the kidneys.','Banding early controls bleeding and saves lives.'],
+'4.3':['It is for uncontrolled variceal bleeding.','Most tears stop on their own.','Transfusion risk with no benefit.','Impairs clotting and irritates the mucosa.'],
+'4.4':['The drug causing the injury continues.','No indication for surgery.','It is a treatment for variceal bleeding.','Dark vomit can mean active bleeding.'],
+'4.5':['Acid suppression can mask a cancer and delay diagnosis.','Iron loss needs a cause found.','It cannot take tissue for diagnosis.','Delay lets the tumour advance.']});
 const ATLAS=[['heart'],['lungs'],['liver'],['stomach'],['intestines'],['kidneys'],['brain'],['spine'],['headneck'],['spleen'],['heart'],['brain'],['brain'],[''],['intestines'],[''],[''],[''],[''],['']];
 const CHEST=['heart/pathologies/acs','heart/pathologies/dissection','lungs/pathologies/pe','heart/pathologies/pericarditis','stomach/overview'];
 const _f2=finish;finish=function(){const K=p.s.length,first=used.findIndex(k=>A[k][0]=='Treat'),tested=used.findIndex(k=>A[k][0]=='Test'),w=[];
@@ -257,7 +273,7 @@ if(!used.some(k=>A[k][0]=='Examine'))w.push('You did not examine the patient.');
 if(order.some(n=>n>=K))w.push('You chose a harmful or unnecessary step.');
 if(p.s.some((x,n)=>!order.includes(n)))w.push('You missed a needed step.');
 const pr=p.pr||p.s.map((x,n)=>n?2:1),g=order.filter(n=>n<K);if(g.some((a,x)=>g.slice(x+1).some(b=>pr[b]<pr[a])))w.push('Urgent steps came too late in your plan.');
-const m=cur?ATLAS[cur][0]:'',link=cur?m&&m+'/overview':CHEST[i];
+const m=cur?ATLAS[cur][0]:'',link=cur==1&&i==3?'heart/pathologies/adhf':cur?m&&m+'/overview':CHEST[i];
 _f2();$('end').insertAdjacentHTML('beforeend','<h2>Your weak points</h2>'+(w.length?'<ul style="padding-left:20px">'+w.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p>None in this case.</p>')
 +(link&&(last<70||w.length)?`<p><a style="color:var(--acc)" target="_blank" href="./index.html#/m/${link}">Read this topic in the Atlas →</a></p>`:'')
 +(p.fu?`<h2>What if…</h2><details><summary>${p.fu[0]}</summary><p>${p.fu[1]}</p></details>`:''))};
