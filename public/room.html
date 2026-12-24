@@ -42,7 +42,7 @@ button:active:enabled{transform:scale(.97)}
 .ring b{width:88px;height:88px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 26px Literata,serif}
 .deb{margin-top:16px;display:grid;gap:8px}.deb div{border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:10px;padding:8px 12px;animation:in .4s both;animation-delay:calc(var(--i)*70ms)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
+#topics.shut{display:none!important}button{min-height:40px}</style></head><body><main>
 <a class="full" style="color:var(--acc)" href="./index.html">← Back to the Atlas</a><nav class="full row" id="bar" aria-label="Modes"></nav><nav class="full row" id="topics" aria-label="Complaints"></nav><section class="full head"><svg viewBox="0 0 80 122" role="img" aria-label="Patient"><g id="body"><path id="torso" d="M8 122q0-42 32-42t32 42z"/></g><circle id="face" cx="40" cy="40" r="34"/><g stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"><path id="eyes"/><path id="mouth"/></g><g id="sweat" fill="#5ab4f0"><path d="M66 20q7 10 0 12q-7-2 0-12M12 30q5 8 0 9q-5-1 0-9"/></g></svg><div><h1 id="who"></h1><small id="say"></small></div><div style="flex:none;text-align:right"><small id="rec"></small><br><button id="snd">Sound off</button></div></section>
 <section class="mon full"><div class="v"><span>HR<b id="hr"></b></span><span>BP<b id="bp"></b></span><span>SpO₂<b id="ox"></b></span><span>RR<b id="rr"></b></span><span>MIN<b id="t"></b></span></div><small id="state" role="status"></small><canvas id="c" width="900" height="90"></canvas></section>
 <section><div class="tabs" id="tabs"></div><div class="acts" id="acts"></div><h2>Chart</h2><div id="pics"></div><div id="log" aria-live="polite"></div></section>
@@ -512,5 +512,8 @@ if(miss.length)h+='<h2>Clues you did not collect</h2>'+miss.map(q=>row('line',`<
 $('end').insertAdjacentHTML('beforeend','<div class="deb">'+h+'</div>');
 const r=$('end').querySelector('.ring'),t0=performance.now(),goal=last;
 const step=t=>{const v=Math.round(goal*Math.min(1,Math.max(0,(t-t0)/900)));r.style.setProperty('--v',v);r.firstChild.textContent=v;if(v<goal)requestAnimationFrame(step)};requestAnimationFrame(step);board()};
-board()})();
+const bt=document.createElement('button');bt.className='full';bt.id='fold';$('topics').before(bt);
+let open=innerWidth>=840;const fold=()=>{$('topics').classList.toggle('shut',!open);bt.textContent=(open?'Hide complaints':'Change complaint')+' ('+C[cur].n+')'};
+bt.onclick=()=>{open=!open;fold()};$('topics').addEventListener('click',()=>{if(innerWidth<840){open=false;fold()}});
+const S1=start;start=function(){S1();fold()};fold();board()})();
 </script></body></html>

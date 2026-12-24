@@ -38,3 +38,18 @@ main img { transition: transform .25s; } main img:hover { transform: scale(1.03)
 .recall .secret li > span:last-child, .recall p.secret { filter: blur(6px); transition: filter .2s; }
 .recall .secret li.shown > span:last-child, .recall p.secret.shown { filter: none; }
 :root { --head: 59px; }
+@media (max-width: 640px) {
+  [role="tablist"] { flex-wrap: wrap; overflow: visible; }
+  article > h1 { font-size: 1.75rem; }
+  article > p { font-size: 1rem; }
+  main button { min-height: 40px; }
+}
+
+.monitor { background: radial-gradient(700px 300px at 85% 0, #14485a, transparent), #06121a; color: #eaf6f4; }
+.monitor .trace { filter: drop-shadow(0 0 5px #5cf2a5); }
+.pick { border: 1px solid #ffffff33; border-radius: 999px; padding: .55rem 1rem; font-size: .875rem; transition: .2s; }
+.pick:hover { border-color: #5cf2a5; }
+.pick.on { background: #eaf6f4; color: #06121a; border-color: #eaf6f4; }
+.lift { transition: transform .2s, border-color .2s; }
+.lift:hover { transform: translateY(-4px); border-color: rgb(var(--brand)); }
+.dial { width: 9rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(rgb(var(--surface)) 58%, transparent 59%), conic-gradient(rgb(var(--ok)) calc(var(--v) * 1%), rgb(var(--line)) 0); font-size: 1.5rem; }

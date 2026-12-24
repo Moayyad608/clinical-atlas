@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { save } from '../lib/progress'
 import { useMemo, useState } from 'react'
 import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import type { OrganClinicalModule, SimCase } from '../types/clinical'
@@ -15,6 +17,7 @@ function Run({ c, back }: { c: SimCase; back: string }) {
   const orders = useMemo(() => c.checkpoints.map((k, i) => shuffled(k.options.length, seed + i * 7919)), [c, seed])
   const done = step >= c.checkpoints.length, cp = c.checkpoints[Math.min(step, c.checkpoints.length - 1)], picked = picks[step] ?? null
   const score = picks.filter((p, i) => p !== null && c.checkpoints[i].options[p].correct).length
+  useEffect(() => { if (done) save(c.id, score, c.checkpoints.length, location.hash, c.title) }, [done])
   const restart = () => { setSeed(Math.floor(Math.random() * 2 ** 32)); setStep(0); setPicks([null, null, null, null]) }
   return (
     <div className="space-y-6">

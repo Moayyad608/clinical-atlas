@@ -1,52 +1,71 @@
-import { ArrowUpRight, Shuffle } from 'lucide-react'
+import { useState } from 'react'
 import { modules } from '../data/organs'
 import { SYSTEMS } from '../data/systems'
 import { LeadThumb } from './Gallery'
+import { WhoAmI } from './Study'
 import { href } from '../lib/router'
 import { randomCase } from '../lib/search'
+import { load } from '../lib/progress'
 
 export function Home() {
-  const cases = modules.reduce((n, m) => n + m.cases.length, 0)
+  const [id, setId] = useState(modules[0].id), [sys, setSys] = useState('all'), [q, setQ] = useState(() => Math.floor(Math.random() * modules.length))
+  const m = modules.find(x => x.id === id)!, seen = Object.values(load()), due = seen.filter(r => r.due <= Date.now())
+  const total = modules.reduce((n, x) => n + x.cases.length, 0)
+  const tried = (x: string) => seen.filter(r => r.to.startsWith(`#/m/${x}/`)).length
+  const chip = (on: boolean) => `shrink-0 rounded-full border px-3.5 py-2 text-sm transition ${on ? 'border-brand bg-brand text-bg' : 'border-line bg-surface hover:border-brand'}`
   return (
-    <div>
-      <section className="chart-paper relative overflow-hidden rounded-2xl border border-line px-6 py-10 sm:px-10 sm:py-14">
-        <svg viewBox="0 0 560 60" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-x-0 bottom-3 h-14 w-full opacity-70">
-          <polyline className="trace" fill="none" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinejoin="round"
-            points="0,38 60,38 70,36 78,38 100,38 108,44 114,8 120,52 126,38 170,38 190,30 210,38 270,38 330,38 340,36 348,38 370,38 378,44 384,8 390,52 396,38 440,38 460,30 480,38 560,38" />
+    <div className="space-y-12">
+      <section className="monitor overflow-hidden rounded-3xl p-5 sm:p-10">
+        <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">Your patient is waiting.</h1>
+        <p className="mt-3 max-w-xl text-lg opacity-80">Pick an organ and work the case from the first minute.</p>
+        <svg key={id} viewBox="0 0 560 60" preserveAspectRatio="none" aria-hidden="true" className="my-4 h-16 w-full">
+          <polyline className="trace" fill="none" stroke="#5cf2a5" strokeWidth="2" points="0,38 60,38 78,36 100,38 108,44 114,8 120,52 126,38 190,30 210,38 330,38 370,38 378,44 384,8 390,52 396,38 460,30 480,38 560,38" />
         </svg>
-        <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">Work the case, not the chapter.</h1>
-        <p className="mt-4 max-w-xl text-lg text-ink/80">{modules.length} organ modules for the wards and the exam. Each one gives you a bedside approach, the look-alike diagnoses side by side, pictures from Wikipedia and Wikimedia Commons, and {cases} practice cases.</p>
-        <a href={randomCase()} className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg hover:opacity-90"><Shuffle size={16} />Give me a random case</a>
+        <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap" role="group" aria-label="Organ">
+          {modules.map(x => <button key={x.id} aria-pressed={x.id === id} onClick={() => setId(x.id)} className={`pick shrink-0 ${x.id === id ? 'on' : ''}`}>{x.name}</button>)}
+        </div>
+        <div key={m.id} className="rise mt-5 rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-6">
+          <p className="text-lg">{m.presentation}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a className="rounded-full bg-[#5cf2a5] px-5 py-2.5 text-sm font-semibold text-[#06121a]" href={href(m.id, 'practice')}>Start a case</a>
+            <a className="pick" href={href(m.id)}>Read the module</a>
+            <a className="pick" href="./room.html">Open the patient room</a>
+            <a className="pick" href={randomCase()}>Surprise me</a>
+          </div>
+        </div>
       </section>
 
-      <div className="mt-10 space-y-10">
-        {SYSTEMS.map(s => {
-          const list = modules.filter(m => m.system === s.id)
-          return list.length === 0 ? null : (
-            <section key={s.id} aria-labelledby={`sys-${s.id}`}>
-              <h2 id={`sys-${s.id}`} className="border-b-2 border-ink pb-1 font-serif text-xl text-ink">{s.label}</h2>
-              <ul className="divide-y divide-line">
-                {list.map(m => {
-                  return (
-                    <li key={m.id}>
-                      <a href={href(m.id)} className="group flex items-center gap-5 py-4 hover:bg-line/30 sm:px-2">
-                        <LeadThumb moduleId={m.id} className="h-24 w-24 sm:h-28 sm:w-28" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-serif text-xl text-ink group-hover:text-brand">{m.name}</span>
-                          <span className="mt-0.5 block text-ink/80">{m.presentation}</span>
-                          <span className="mt-1.5 block text-sm text-muted">{m.pathologies.length} pathologies, {m.differentials.rows.length} look-alikes compared, {m.cases.length} cases</span>
-                        </span>
-                        <ArrowUpRight className="shrink-0 text-muted group-hover:text-brand" />
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          )
-        })}
-      </div>
-      <p className="mt-12 text-sm text-muted">Pictures load live from Wikipedia and Wikimedia Commons, each under its own open licence with the credit shown when you enlarge it. For teaching and revision. Doses and thresholds were written from general knowledge, so check them against current local guidelines before clinical use.</p>
+      <section className="grid gap-4 sm:grid-cols-[1fr_2fr]">
+        <div className="rounded-2xl border border-line bg-surface p-5">
+          <div className="dial mx-auto" style={{ ['--v' as string]: (seen.length / total) * 100 }}><b>{seen.length}/{total}</b></div>
+          <p className="mt-3 text-center text-sm text-muted">practice cases tried</p>
+          {due.length > 0 && <ul className="mt-3 space-y-2 text-sm"><li className="font-semibold">Due for review</li>{due.slice(0, 4).map(r => <li key={r.to}><a className="text-brand underline" href={r.to}>{r.title}</a></li>)}</ul>}
+        </div>
+        <div>
+          <WhoAmI key={q} rows={modules[q].differentials.rows} />
+          <button onClick={() => setQ((q + 1) % modules.length)} className={chip(false)}>Try another organ</button>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="font-serif text-3xl">All modules</h2>
+        <div className="my-4 flex gap-2 overflow-x-auto pb-1">
+          {[{ id: 'all', label: 'All' }, ...SYSTEMS].map(s => <button key={s.id} aria-pressed={sys === s.id} onClick={() => setSys(s.id)} className={chip(sys === s.id)}>{s.label}</button>)}
+        </div>
+        <div key={sys} className="rise grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {modules.filter(x => sys === 'all' || x.system === sys).map(x => (
+            <a key={x.id} href={href(x.id)} className="lift flex gap-4 rounded-2xl border border-line bg-surface p-4">
+              <LeadThumb moduleId={x.id} className="h-20 w-20" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-serif text-xl">{x.name}</span>
+                <span className="line-clamp-2 text-sm text-muted">{x.presentation}</span>
+                <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-line"><span className="block h-full bg-ok" style={{ width: `${(tried(x.id) / x.cases.length) * 100}%` }} /></span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+      <p className="text-sm text-muted">Pictures load live from Wikipedia and Wikimedia Commons, each under its own open licence with the credit shown when you enlarge it. For teaching and revision. Doses and thresholds were written from general knowledge, so check them against current local guidelines before clinical use.</p>
     </div>
   )
 }

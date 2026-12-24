@@ -12,7 +12,7 @@ export const lungsCases: SimCase[] = [{
       prompt: 'What is the best immediate action?',
       options: [
         { text: 'Intubate immediately for hypoxemia and shock', correct: false, feedback: 'Dangerous. Induction and positive-pressure ventilation reduce venous return and raise RV afterload; a failing RV can arrest on intubation. Avoid intubation in suspected massive PE unless unavoidable, and prepare vasopressors first.' },
-        { text: 'High-flow oxygen, continuous monitoring, large-bore IV, norepinephrine ready, fluid limited to 500 mL, and bedside echocardiogram', correct: true, feedback: 'Correct. Hypotension with JVD and clear lungs is obstructive shock. RV overdistension worsens with large fluid volumes, so limited fluid and early vasopressor support protect coronary perfusion while the diagnosis is confirmed.' },
+        { text: "Oxygen, limited fluids, norepinephrine ready, bedside echo", correct: true, feedback: 'In full: High-flow oxygen, continuous monitoring, large-bore IV, norepinephrine ready, fluid limited to 500 mL, and bedside echocardiogram. Correct. Hypotension with JVD and clear lungs is obstructive shock. RV overdistension worsens with large fluid volumes, so limited fluid and early vasopressor support protect coronary perfusion while the diagnosis is confirmed.' },
         { text: 'Give 2 L crystalloid rapidly for hypotension', correct: false, feedback: 'Harmful. Aggressive fluid distends the failing RV, shifts the septum and reduces LV filling, deepening shock.' },
         { text: 'Send to radiology for a portable chest radiograph before treatment', correct: false, feedback: 'Premature transport of an unstable patient. Radiographs are often normal in PE and do not change immediate management; bedside ultrasound is faster.' }
       ],
@@ -22,7 +22,7 @@ export const lungsCases: SimCase[] = [{
       prompt: 'What assessment best estimates PE probability?',
       options: [
         { text: 'Ask about pack-years of smoking', correct: false, feedback: 'Low yield. Smoking history does not meaningfully change PE probability in this scenario.' },
-        { text: 'Calculate Wells by examining the legs for DVT, checking JVP and P2, and confirming immobilization, surgery, cancer and hemoptysis history', correct: true, feedback: 'Correct. Clinical probability determines what test follows. Major surgery, active cancer and tachycardia are strong predictors, and unilateral leg swelling adds 3 points.' },
+        { text: "Wells score: legs, JVP, P2 and risk history", correct: true, feedback: 'In full: Calculate Wells by examining the legs for DVT, checking JVP and P2, and confirming immobilization, surgery, cancer and hemoptysis history. Correct. Clinical probability determines what test follows. Major surgery, active cancer and tachycardia are strong predictors, and unilateral leg swelling adds 3 points.' },
         { text: 'Auscultate for wheeze and start nebulized albuterol', correct: false, feedback: 'Clear lungs without wheeze make bronchospasm unlikely; bronchodilators waste time in a shocked patient.' },
         { text: 'Ask about fever and productive cough to rule out pneumonia', correct: false, feedback: 'Pneumonia is possible but would not explain obstructive shock with JVD and clear lungs; fever is absent.' }
       ],
@@ -32,7 +32,7 @@ export const lungsCases: SimCase[] = [{
       prompt: 'What is the most appropriate next test?',
       options: [
         { text: 'D-dimer', correct: false, feedback: 'Useless here. D-dimer is only used to rule out PE in low or intermediate probability; postoperative and cancer patients have elevated D-dimer anyway.' },
-        { text: 'Bedside echocardiography for RV strain while starting unfractionated heparin; CT pulmonary angiography only if she stabilizes', correct: true, feedback: 'Correct. In suspected high-risk PE with instability, echo showing RV dilation, septal flattening, McConnell sign or reduced TAPSE justifies immediate therapy. CTPA requires transport and should follow stabilization.' },
+        { text: "Bedside echo while starting heparin; CTPA if stable", correct: true, feedback: 'In full: Bedside echocardiography for RV strain while starting unfractionated heparin; CT pulmonary angiography only if she stabilizes. Correct. In suspected high-risk PE with instability, echo showing RV dilation, septal flattening, McConnell sign or reduced TAPSE justifies immediate therapy. CTPA requires transport and should follow stabilization.' },
         { text: 'Ventilation-perfusion scan', correct: false, feedback: 'Too slow for an unstable patient and best reserved for stable patients with contraindications to contrast.' },
         { text: 'Serial troponin and repeat vitals in 6 hours', correct: false, feedback: 'Unsafe delay. Troponin informs risk stratification but cannot exclude PE or treat shock.' }
       ],
@@ -42,7 +42,7 @@ export const lungsCases: SimCase[] = [{
       prompt: 'Which management is most appropriate?',
       options: [
         { text: 'Therapeutic unfractionated heparin alone and observe in the ICU', correct: false, feedback: 'Inadequate. High-risk PE with sustained hypotension has high short-term mortality with anticoagulation alone; reperfusion is indicated.' },
-        { text: 'Unfractionated heparin bolus and infusion plus systemic alteplase 100 mg over 2 hours, after checking for absolute contraindications; surgical or catheter embolectomy if lysis is unsafe', correct: true, feedback: 'Correct. Systemic thrombolysis is first-line in high-risk PE. She has no absolute contraindication (prior ICH, stroke within 3 months, active bleeding, intracranial neoplasm). Recent surgery is a relative contraindication that can be accepted in life-threatening PE, with embolectomy as the alternative if the bleeding risk is judged prohibitive.' },
+        { text: "Heparin plus systemic alteplase after safety check", correct: true, feedback: 'In full: Unfractionated heparin bolus and infusion plus systemic alteplase 100 mg over 2 hours, after checking for absolute contraindications; surgical or catheter embolectomy if lysis is unsafe. Correct. Systemic thrombolysis is first-line in high-risk PE. She has no absolute contraindication (prior ICH, stroke within 3 months, active bleeding, intracranial neoplasm). Recent surgery is a relative contraindication that can be accepted in life-threatening PE, with embolectomy as the alternative if the bleeding risk is judged prohibitive.' },
         { text: 'Apixaban 10 mg twice daily and discharge planning', correct: false, feedback: 'Wrong. DOACs are for hemodynamically stable PE; shock requires parenteral anticoagulation and reperfusion.' },
         { text: 'Place an IVC filter and withhold anticoagulation', correct: false, feedback: 'Not indicated. A filter is reserved for acute proximal DVT or PE with an absolute contraindication to anticoagulation; it does not treat existing emboli.' }
       ],

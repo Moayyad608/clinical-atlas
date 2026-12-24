@@ -12,28 +12,28 @@ export const spineCases: SimCase[] = [
     { stage: ST.triage, reveal: 'He is in pain but alert. His legs have mild bilateral weakness at dorsiflexion. Perianal sensation is reduced and anal tone is decreased.', prompt: 'What is the best immediate action?',
       options: [
         o('Give NSAIDs and discharge with physiotherapy for sciatica', false, 'Saddle anesthesia and retention indicate cauda equina syndrome; delay causes permanent bladder and sexual dysfunction.'),
-        o('Recognize cauda equina syndrome: document baseline neuro exam, catheterize the bladder, and obtain emergency MRI of the lumbosacral spine with immediate neurosurgical consultation', true, 'Correct. Time to decompression determines outcome; MRI must not wait until the next day.'),
+        o("Neuro baseline, catheter, emergency MRI, neurosurgery", true, 'In full: Recognize cauda equina syndrome: document baseline neuro exam, catheterize the bladder, and obtain emergency MRI of the lumbosacral spine with immediate neurosurgical consultation. Correct. Time to decompression determines outcome; MRI must not wait until the next day.'),
         o('Schedule an outpatient MRI within a week', false, 'Unsafe delay.'),
         o('Place an epidural steroid injection', false, 'Does not decompress the cauda equina.')
       ], teaching: 'Bilateral radiculopathy plus saddle anesthesia plus retention equals emergency.' },
     { stage: ST.hx, reveal: 'A catheter drains 650 mL. The neurosurgery registrar is contacted.', prompt: 'Which assessment adds the most value?',
       options: [
         o('Ask only about work history', false, 'Not discriminating.'),
-        o('Document onset of bladder dysfunction, sexual dysfunction, bowel control, fever or cancer history, anticoagulants, and perform a full neurological exam including ankle reflexes', true, 'Correct. These features guide urgency, rule out infection, tumor or hematoma, and provide a medicolegal baseline.'),
+        o("Bladder, bowel, sexual symptoms and full neuro exam", true, 'In full: Document onset of bladder dysfunction, sexual dysfunction, bowel control, fever or cancer history, anticoagulants, and perform a full neurological exam including ankle reflexes. Correct. These features guide urgency, rule out infection, tumor or hematoma, and provide a medicolegal baseline.'),
         o('Wait to examine until after MRI', false, 'The baseline exam must be documented before intervention.'),
         o('Ask about his diet', false, 'Not helpful.')
       ], teaching: 'Retention (CES-R) predicts a worse outcome than incomplete CES.' },
     { stage: ST.test, reveal: 'No fever. He is not on anticoagulants. There is no cancer history.', prompt: 'What is the best test?',
       options: [
         o('Plain lumbar radiograph', false, 'Cannot show the disc.'),
-        o('Emergency MRI of the lumbosacral spine', true, 'Correct. MRI shows a massive L4-L5 central disc herniation compressing the cauda equina.'),
+        o("Emergency MRI of the lumbosacral spine", true, 'In full: Emergency MRI of the lumbosacral spine. Correct. MRI shows a massive L4-L5 central disc herniation compressing the cauda equina.'),
         o('Nerve conduction studies', false, 'Too slow and not diagnostic of compression.'),
         o('Lumbar puncture', false, 'Contraindicated before imaging.')
       ], teaching: 'MRI sensitivity exceeds 90% for cauda equina compression.' },
     { stage: ST.mgmt, reveal: 'MRI: massive central L4-L5 disc herniation obliterating the thecal sac. It is 8 hours since retention began.', prompt: 'Which plan is correct?',
       options: [
         o('Bed rest and analgesia for 2 weeks', false, 'Neurological deficit mandates decompression.'),
-        o('Urgent surgical decompression (laminectomy and discectomy), ideally within 24 hours; continue catheter and bladder/bowel care; arrange rehabilitation', true, 'Correct. Early decompression gives the best chance of sphincter recovery.'),
+        o("Urgent surgical decompression, ideally within 24 hours", true, 'In full: Urgent surgical decompression (laminectomy and discectomy), ideally within 24 hours; continue catheter and bladder/bowel care; arrange rehabilitation. Correct. Early decompression gives the best chance of sphincter recovery.'),
         o('Steroid injection and discharge', false, 'Does not relieve compression.'),
         o('Observe for 72 hours to see if retention resolves', false, 'Delay worsens outcome.')
       ], teaching: 'Contraindication check: no discharge, no delay, no lumbar puncture.' }
@@ -55,28 +55,28 @@ export const spineCases: SimCase[] = [
     { stage: ST.triage, reveal: 'He has focal midline tenderness at T8, mild bilateral leg weakness (4/5), and brisk reflexes. Sensation is reduced below T10.', prompt: 'What is the best immediate action?',
       options: [
         o('Prescribe oral antibiotics and analgesia and arrange outpatient follow-up', false, 'A deficit with fever and risk factors is SEA until proven otherwise; deficits progress within hours.'),
-        o('Blood cultures x2, urgent MRI of the whole spine with gadolinium, CRP, sepsis resuscitation, NPO, urgent neurosurgical and infectious diseases consultation, and start empiric vancomycin plus cefepime after cultures given the neurological deficit', true, 'Correct. Deficit makes antibiotics urgent; MRI defines the abscess and level.'),
+        o("Cultures, urgent MRI, specialists, empiric antibiotics", true, 'In full: Blood cultures x2, urgent MRI of the whole spine with gadolinium, CRP, sepsis resuscitation, NPO, urgent neurosurgical and infectious diseases consultation, and start empiric vancomycin plus cefepime after cultures given the neurological deficit. Correct. Deficit makes antibiotics urgent; MRI defines the abscess and level.'),
         o('Lumbar puncture to exclude meningitis', false, 'LP near an epidural abscess can spread infection and is contraindicated before imaging.'),
         o('Give steroids for cord edema', false, 'Steroids are not indicated and may worsen infection.')
       ], teaching: 'The full triad is present in only 10-15%; risk factors plus deficit demand MRI now.' },
     { stage: ST.hx, reveal: 'Cultures are drawn and vancomycin plus cefepime started.', prompt: 'Which assessment adds the most value?',
       options: [
         o('Ask about recent travel only', false, 'Not relevant.'),
-        o('Identify the source: injection sites, endocarditis (murmur), recent spinal procedure, dental or skin infection, and document neurological level and sphincter function', true, 'Correct. Source control and endocarditis evaluation alter treatment; the neurological level guides surgical urgency.'),
+        o("Find the source; document level and sphincters", true, 'In full: Identify the source: injection sites, endocarditis (murmur), recent spinal procedure, dental or skin infection, and document neurological level and sphincter function. Correct. Source control and endocarditis evaluation alter treatment; the neurological level guides surgical urgency.'),
         o('Defer examination until after MRI', false, 'Baseline exam is needed now.'),
         o('Ask about family history of diabetes', false, 'Not helpful.')
       ], teaching: 'S. aureus is the commonest cause: look for endocarditis and the source.' },
     { stage: ST.test, reveal: 'Cultures later grow MRSA. Murmur absent.', prompt: 'What is the best test?',
       options: [
         o('CT of the spine alone', false, 'Poor soft-tissue resolution for epidural collections.'),
-        o('MRI whole spine with and without gadolinium, plus echocardiography for endocarditis', true, 'Correct. MRI shows a T6-T10 posterior epidural abscess compressing the cord; echocardiography screens for endocarditis.'),
+        o("MRI whole spine with gadolinium, plus echo", true, 'In full: MRI whole spine with and without gadolinium, plus echocardiography for endocarditis. Correct. MRI shows a T6-T10 posterior epidural abscess compressing the cord; echocardiography screens for endocarditis.'),
         o('Bone scan', false, 'Slow and nonspecific.'),
         o('Plain radiographs only', false, 'Insensitive early.')
       ], teaching: 'MRI with gadolinium is the diagnostic test.' },
     { stage: ST.mgmt, reveal: 'MRI: dorsal epidural abscess T6-T10 with cord compression and signal change; he now cannot lift his legs.', prompt: 'Which plan is correct?',
       options: [
         o('Continue antibiotics alone for 6 weeks', false, 'Progressive deficit requires surgery.'),
-        o('Emergency surgical decompression and drainage with cultures, continue IV vancomycin with a gram-negative agent adjusted to MRSA, 6-8 weeks of antibiotics, glycemic control, endocarditis work-up, and rehabilitation', true, 'Correct. Decompression within hours of deficit preserves function.'),
+        o("Surgical drainage, long antibiotic course, rehabilitation", true, 'In full: Emergency surgical decompression and drainage with cultures, continue IV vancomycin with a gram-negative agent adjusted to MRSA, 6-8 weeks of antibiotics, glycemic control, endocarditis work-up, and rehabilitation. Correct. Decompression within hours of deficit preserves function.'),
         o('Discharge on oral linezolid', false, 'Not appropriate with a deficit.'),
         o('Corticosteroids for the cord', false, 'Contraindicated in infection.')
       ], teaching: 'Contraindication check: no LP, no steroids, no delay for deficit.' }
@@ -98,28 +98,28 @@ export const spineCases: SimCase[] = [
     { stage: ST.triage, reveal: 'He has diaphragmatic breathing, flaccid legs, weak arms, and priapism. There is no external bleeding. FAST is negative.', prompt: 'What is the best immediate action?',
       options: [
         o('Large fluid boluses until the BP normalizes', false, 'Excess fluid causes pulmonary edema; neurogenic shock needs vasopressors after euvolemia.'),
-        o('Maintain spinal immobilization, assess airway and ventilation (vital capacity), modest fluids to euvolemia, then norepinephrine to MAP ≥85 mmHg, atropine for symptomatic bradycardia, and exclude hemorrhage', true, 'Correct. Hypotension with bradycardia and warm skin is neurogenic shock; perfusion pressure protects the injured cord.'),
+        o("Immobilise, support breathing and MAP, exclude bleeding", true, 'In full: Maintain spinal immobilization, assess airway and ventilation (vital capacity), modest fluids to euvolemia, then norepinephrine to MAP ≥85 mmHg, atropine for symptomatic bradycardia, and exclude hemorrhage. Correct. Hypotension with bradycardia and warm skin is neurogenic shock; perfusion pressure protects the injured cord.'),
         o('Give methylprednisolone 30 mg/kg', false, 'No longer recommended; increases complications.'),
         o('Remove the collar to examine the neck', false, 'Unsafe.')
       ], teaching: 'Neurogenic shock: bradycardia and warm extremities.' },
     { stage: ST.hx, reveal: 'He receives 1.5 L of crystalloid and norepinephrine is started.', prompt: 'Which assessment adds the most value?',
       options: [
         o('Ask only about alcohol', false, 'Not the priority.'),
-        o('Perform a full ASIA exam (key muscles, sensory level, anal sensation and tone, bulbocavernosus reflex), assess respiratory effort, and screen for associated injuries', true, 'Correct. The ASIA grade guides prognosis; spinal shock is excluded by testing reflexes.'),
+        o("Full ASIA exam, breathing, associated injuries", true, 'In full: Perform a full ASIA exam (key muscles, sensory level, anal sensation and tone, bulbocavernosus reflex), assess respiratory effort, and screen for associated injuries. Correct. The ASIA grade guides prognosis; spinal shock is excluded by testing reflexes.'),
         o('Palpate the knees only', false, 'Not relevant.'),
         o('Delay the exam until imaging', false, 'A baseline exam is needed now.')
       ], teaching: 'ASIA A means no sacral sparing; outcomes depend on early baseline.' },
     { stage: ST.test, reveal: 'He has sensory loss below C5 and no anal sensation. Respiratory effort is falling (vital capacity 14 mL/kg).', prompt: 'What is the best next step?',
       options: [
         o('Cervical spine radiographs only', false, 'Insensitive.'),
-        o('CT cervical spine now, MRI for cord and ligament injury, and early intubation planning with in-line stabilization given falling vital capacity', true, 'Correct. CT shows a C5 burst fracture with retropulsion; MRI shows cord contusion.'),
+        o("CT neck, then MRI; plan early intubation", true, 'In full: CT cervical spine now, MRI for cord and ligament injury, and early intubation planning with in-line stabilization given falling vital capacity. Correct. CT shows a C5 burst fracture with retropulsion; MRI shows cord contusion.'),
         o('Wait for MRI before airway decisions', false, 'Respiratory failure cannot wait.'),
         o('Discharge with a collar', false, 'Unsafe.')
       ], teaching: 'Cervical injuries above C5 threaten ventilation.' },
     { stage: ST.mgmt, reveal: 'CT: C5 burst fracture with canal compromise. He is now intubated and on norepinephrine at MAP 87 mmHg.', prompt: 'Which plan is correct?',
       options: [
         o('MAP 65 mmHg is adequate', false, 'MAP ≥85 for 5-7 days is recommended after cord injury.'),
-        o('Keep MAP ≥85 mmHg for 5-7 days, early surgical decompression and stabilization (within 24 hours), DVT prophylaxis and pressure care, bladder and bowel care, and avoid steroids', true, 'Correct. This maximizes cord perfusion and neurological recovery.'),
+        o("Keep MAP up, early surgery, supportive care, no steroids", true, 'In full: Keep MAP ≥85 mmHg for 5-7 days, early surgical decompression and stabilization (within 24 hours), DVT prophylaxis and pressure care, bladder and bowel care, and avoid steroids. Correct. This maximizes cord perfusion and neurological recovery.'),
         o('Methylprednisolone infusion for 24 hours', false, 'Not recommended.'),
         o('Delay surgery for several weeks', false, 'Early decompression is favored.')
       ], teaching: 'Contraindication check: no steroids; watch for autonomic dysreflexia.' }
