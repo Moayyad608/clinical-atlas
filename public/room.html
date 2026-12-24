@@ -16,7 +16,7 @@ h1,h2{font-family:Literata,Georgia,serif;line-height:1.3}h1{font-size:21px}h2{fo
 button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer;transition:.15s}
 button:hover:enabled{border-color:var(--acc);transform:translateY(-1px)}button.on{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.35;cursor:default}
 .tabs,.row{display:flex;flex-wrap:wrap;gap:6px}.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin:10px 0 16px}.acts button{text-align:left;display:flex;justify-content:space-between;gap:6px}
-#log{max-height:300px;overflow:auto;display:grid;gap:8px}#log p{border-left:3px solid var(--line);padding:2px 0 2px 10px;animation:in .3s}#log p.bad{border-color:var(--bad)}#log p.ok{border-color:var(--ok)}@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+#body{transform-origin:40px 122px;animation:br var(--br,4s) ease-in-out infinite}@keyframes br{50%{transform:scale(1.07,1.1)}}@media(prefers-reduced-motion:reduce){#body{animation:none}}#log{max-height:300px;overflow:auto;display:grid;gap:8px}#log p{border-left:3px solid var(--line);padding:2px 0 2px 10px;animation:in .3s}#log p.bad{border-color:var(--bad)}#log p.ok{border-color:var(--ok)}@keyframes in{from{opacity:0;transform:translateY(-6px)}}
 .d{margin:9px 0}.d i{display:block;height:9px;border-radius:9px;background:var(--acc);transition:width .6s}.d span{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
 .head,.mon{position:relative;overflow:hidden}
 body{background:radial-gradient(900px 500px at 10% -10%,#2563c933,transparent),radial-gradient(700px 500px at 110% 10%,#7c4dff26,transparent),var(--bg);min-height:100vh}
@@ -27,8 +27,8 @@ section{border-radius:22px;box-shadow:0 18px 50px #0000001f}.head{background:lin
 button.l1{border-color:#d99a1f;background:#d99a1f22}button.l2{border-color:var(--acc);background:#2563c933;font-weight:600}
 h2::before{content:"";display:inline-block;width:5px;height:15px;border-radius:5px;background:linear-gradient(var(--acc),#7c4dff);margin-right:8px;vertical-align:-2px}
 </style></head><body><main>
-<a class="full" style="color:var(--acc)" href="./index.html">← Back to the Atlas</a><nav class="full row" id="bar" aria-label="Modes"></nav><nav class="full row" id="topics" aria-label="Complaints"></nav><section class="full head"><svg viewBox="0 0 80 80" role="img" aria-label="Patient"><circle id="face" cx="40" cy="40" r="34"/><g stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"><path id="eyes"/><path id="mouth"/></g><g id="sweat" fill="#5ab4f0"><path d="M66 20q7 10 0 12q-7-2 0-12M12 30q5 8 0 9q-5-1 0-9"/></g></svg><div><h1 id="who"></h1><small id="say"></small></div><div style="flex:none;text-align:right"><small id="rec"></small><br><button id="snd">Sound off</button></div></section>
-<section class="mon full"><div class="v"><span>HR<b id="hr"></b></span><span>BP<b id="bp"></b></span><span>SpO₂<b id="ox"></b></span><span>RR<b id="rr"></b></span><span>MIN<b id="t"></b></span></div><canvas id="c" width="900" height="90"></canvas></section>
+<a class="full" style="color:var(--acc)" href="./index.html">← Back to the Atlas</a><nav class="full row" id="bar" aria-label="Modes"></nav><nav class="full row" id="topics" aria-label="Complaints"></nav><section class="full head"><svg viewBox="0 0 80 122" role="img" aria-label="Patient"><g id="body"><path id="torso" d="M8 122q0-42 32-42t32 42z"/></g><circle id="face" cx="40" cy="40" r="34"/><g stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"><path id="eyes"/><path id="mouth"/></g><g id="sweat" fill="#5ab4f0"><path d="M66 20q7 10 0 12q-7-2 0-12M12 30q5 8 0 9q-5-1 0-9"/></g></svg><div><h1 id="who"></h1><small id="say"></small></div><div style="flex:none;text-align:right"><small id="rec"></small><br><button id="snd">Sound off</button></div></section>
+<section class="mon full"><div class="v"><span>HR<b id="hr"></b></span><span>BP<b id="bp"></b></span><span>SpO₂<b id="ox"></b></span><span>RR<b id="rr"></b></span><span>MIN<b id="t"></b></span></div><small id="state" role="status"></small><canvas id="c" width="900" height="90"></canvas></section>
 <section><div class="tabs" id="tabs"></div><div class="acts" id="acts"></div><h2>Chart</h2><div id="pics"></div><div id="log" aria-live="polite"></div></section>
 <section><h2>Your differential</h2><div id="map"></div><small>Tap to mark: possible → likely. Nothing is scored until you commit.</small><button class="on" style="width:100%;margin-top:12px" onclick="commit()">Commit: diagnose and manage</button></section>
 <section class="full" id="end" hidden></section></main>
@@ -199,10 +199,10 @@ e.innerHTML='<h2>1. Your final diagnosis</h2><div class="acts">'+D.map((d,n)=>`<
 if(dxPick>=0){const S=p.s.concat(p.T),mix=MIX;e.innerHTML+='<h2>2. Manage: tap the steps you would do, in order</h2>'+mix.map(n=>`<button class="opt ${order.includes(n)?'l2':''}" onclick="pick(${n})">${S[n]}<b>${order.includes(n)?order.indexOf(n)+1:''}</b></button>`).join('')+`<button class="on" onclick="finish()" ${order.length?'':'disabled'}>Submit plan</button>`}draw();if(first)e.scrollIntoView({behavior:'smooth'})}
 function choose(n){dxPick=n;commit();$('end').querySelectorAll('h2')[1].scrollIntoView({behavior:'smooth'})}
 function pick(n){order=order.includes(n)?order.filter(x=>x!=n):[...order,n];commit()}
-function finish(){const S=p.s.concat(p.T),good=order.filter(n=>n<4),traps=order.filter(n=>n>3),seq=good.filter((n,k)=>n==k).length,harm=used.filter(k=>p.bad[k]),dx=dxPick==p.dx;
-const pts=Math.max(0,(dx?30:0)+good.length*8+seq*4+(used.includes(cur?'x':'ecg')?6:0)+(t<=20?6:0)+(mine[p.dx]==2?10:0)-traps.length*12-harm.length*20);
+function finish(){const S=p.s.concat(p.T),K=p.s.length,good=order.filter(n=>n<K),traps=order.filter(n=>n>=K),pr=p.pr||p.s.map((x,n)=>n?2:1),pairs=good.length*(good.length-1)/2,inv=good.reduce((c,a,x)=>c+good.slice(x+1).filter(b=>pr[b]<pr[a]).length,0),ord=good.length/K*(pairs?1-inv/pairs:1),harm=used.filter(k=>p.bad[k]),dx=dxPick==p.dx;
+const pts=Math.max(0,(dx?30:0)+Math.round(good.length/K*32+ord*16)+(used.includes(cur?'x':'ecg')?6:0)+(t<=20?6:0)+(mine[p.dx]==2?10:0)-traps.length*12-harm.length*20);
 last=Math.min(100,pts);rec.n++;if(pts>=70)rec.w++;try{localStorage.setItem('bay3',JSON.stringify(rec))}catch(e){}const s=p.src||['PubMed search: '+D[p.dx]+' guideline','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(D[p.dx]+' guideline')];
-const rv=OK.includes((cur+1)+'.'+(C[cur].P.indexOf(p)+1));$('end').innerHTML=`<p><small>${rv?'AI-checked against a source. Awaiting doctor review.':'Not yet verified. Awaiting doctor review.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Expert sequence</h2><ol style="padding-left:20px">${S.slice(0,4).map((x,n)=>`<li>${order.includes(n)?'✓':'✗'} ${x}</li>`).join('')}</ol><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="next()">Next patient</button></p>`;draw()}
+$('end').innerHTML=`<p><small>${p.src?'Guideline linked below. Not yet reviewed by a doctor.':'Not yet verified against a guideline or reviewed by a doctor.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Correct steps by priority</h2><ul style="padding-left:20px">${p.s.map((x,n)=>[pr[n],n,x]).sort((a,b)=>a[0]-b[0]).map(([q,n,x])=>`<li>${order.includes(n)?'✓':'✗'} <small>Priority ${q}</small> ${x}</li>`).join('')}</ul><small>Steps with the same priority can be done in any order.</small><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="next()">Next patient</button></p>`;draw()}
 function draw(){['hr','bp','ox','rr'].forEach((id,n)=>$(id).textContent=n==1?v[1]+'/'+Math.round(v[1]*.6):n==2?v[2]+'%':v[n==0?0:3]);$('t').textContent=t;
 const sick=v[1]<95||v[2]<92;$('bp').className=v[1]<95?'alarm':'';$('ox').className=v[2]<92?'alarm':'';
 $('face').setAttribute('fill',sick?'#c9c3bd':'#e8b894');$('eyes').setAttribute('d',sick?'M24 34h9M47 34h9':'M27 33v3M53 33v3');$('mouth').setAttribute('d','M28 58q12-9 24 0');$('sweat').style.display=sick?'':'none';
@@ -229,17 +229,41 @@ let force=null,exam=null,last=0,MIX=[0,1,2,3,4,5,6,7],PR={};
 try{PR=JSON.parse(localStorage.getItem('bay3p'))||{}}catch(e){}
 const id=()=>(cur+1)+'.'+(i+1),go=(c,j)=>{force=j;topic(c)};
 const due=()=>Object.keys(PR).filter(k=>PR[k].s<70&&PR[k].due<=Date.now());
-const _start=start;start=function(){MIX=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5);_start();$('pics').innerHTML='';bar()};
+const _start=start;start=function(){MIX=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5);_start();MIX=[...p.s,...p.T].map((x,n)=>n).sort(()=>Math.random()-.5);commitHide();$('pics').innerHTML='';bar()};
 const _draw=draw;draw=function(){_draw();if(exam){$('who').textContent=p.who+' · question '+(exam.n+1)+'/20';$('topics').style.display='none'}else $('topics').style.display=''};
 // the patient changes with time and with your plan
 const _act=act;act=function(k){const before=Math.floor(t/8);_act(k);const n=Math.floor(t/8)-before;if(p.urg&&n>0){v[1]-=5*n;v[0]+=4*n;v[2]-=n;say('While you wait, the patient looks worse.','bad');draw()}
 if(k in MOD)pic(k)};
-const _finish=finish;finish=function(){const good=order.filter(n=>n<4).length,traps=order.filter(n=>n>3).length;
-if(traps||good<2){v[1]-=12*(traps||1);v[2]-=3*(traps||1);v[0]+=12}else if(good>2){v=[Math.round((v[0]+80)/2),Math.round((v[1]+120)/2),Math.min(99,v[2]+4),Math.round((v[3]+16)/2)]}
+const _finish=finish;finish=function(){const K=p.s.length,good=order.filter(n=>n<K).length,traps=order.filter(n=>n>=K).length;
+if(traps||good<K/2){v[1]-=12*(traps||1);v[2]-=3*(traps||1);v[0]+=12}else if(good>K/2){v=[Math.round((v[0]+80)/2),Math.round((v[1]+120)/2),Math.min(99,v[2]+4),Math.round((v[3]+16)/2)]}
 _finish();const S=p.s.concat(p.T),w=WHY[id()];
-$('end').insertAdjacentHTML('beforeend',`<p><b>Patient response:</b> ${traps?'worse after a harmful step.':good>2?'improving.':'not improving: key steps are missing.'}</p>`+(w?'<h2>Why each trap is wrong</h2>'+S.slice(4).map((x,n)=>`<p style="margin:6px 0"><b>${order.includes(n+4)?'✗ you chose · ':''}${x}</b><br><small>${w[n]}</small></p>`).join(''):''));
+$('end').insertAdjacentHTML('beforeend',`<p><b>Patient response:</b> ${traps?'worse after a harmful step.':good>K/2?'improving.':'not improving: key steps are missing.'}</p>`+(w?'<h2>Why each trap is wrong</h2>'+p.T.map((x,n)=>`<p style="margin:6px 0"><b>${order.includes(n+K)?'✗ you chose · ':''}${x}</b><br><small>${w[n]}</small></p>`).join(''):''));
 PR[id()]={s:last,due:Date.now()+(last<70?2:7)*864e5};try{localStorage.setItem('bay3p',JSON.stringify(PR))}catch(e){}
 if(exam)exam.scores.push(last);bar()};
+const commitHide=()=>{const e=$('end');e.hidden=true;e.innerHTML=''};
+// follow-up, priorities and extra steps for chest pain
+[[[1,1,1,2],['Continuous cardiac monitoring with defibrillator ready',1,'A monitor does not replace reperfusion.'],'He took sildenafil last night. What changes?','No nitrates at all: the combination can cause profound hypotension.'],
+[[1,1,2,1],null,'The flap involves only the descending aorta and there are no complications. What changes?','Type B without complications is usually managed medically: heart rate and BP control, pain relief, imaging follow-up.'],
+[[1,1,2,3],null,'She is pregnant. What changes?','Use weight-based LMWH. Avoid DOACs and warfarin. Imaging is still done when needed.'],
+[[1,2,2,2],['Gastric protection with the NSAID',2],'Troponin comes back raised. What changes?','Think of myocardial involvement: admit, assess ventricular function, consider cardiac MRI, restrict exercise.'],
+[[1,2,3,2],null,'He now has weight loss and difficulty swallowing. What changes?','These are alarm features: arrange endoscopy instead of only a trial of acid suppression.']].forEach(([pr,add,q,an],j)=>{const c=C[0].P[j];c.pr=pr;c.fu=[q,an];if(add){c.s=[...c.s,add[0]];c.pr=[...pr,add[1]]}});
+const ATLAS=[['heart'],['lungs'],['liver'],['stomach'],['intestines'],['kidneys'],['brain'],['spine'],['headneck'],['spleen'],['heart'],['brain'],['brain'],[''],['intestines'],[''],[''],[''],[''],['']];
+const CHEST=['heart/pathologies/acs','heart/pathologies/dissection','lungs/pathologies/pe','heart/pathologies/pericarditis','stomach/overview'];
+const _f2=finish;finish=function(){const K=p.s.length,first=used.findIndex(k=>A[k][0]=='Treat'),tested=used.findIndex(k=>A[k][0]=='Test'),w=[];
+if(dxPick!=p.dx)w.push('Wrong diagnosis: go back to the clues that separate the look-alikes.');
+if(first>=0&&(tested<0||first<tested))w.push('You treated before any test.');
+if(!used.some(k=>A[k][0]=='Ask'))w.push('You took no history.');
+if(!used.some(k=>A[k][0]=='Examine'))w.push('You did not examine the patient.');
+if(order.some(n=>n>=K))w.push('You chose a harmful or unnecessary step.');
+if(p.s.some((x,n)=>!order.includes(n)))w.push('You missed a needed step.');
+const pr=p.pr||p.s.map((x,n)=>n?2:1),g=order.filter(n=>n<K);if(g.some((a,x)=>g.slice(x+1).some(b=>pr[b]<pr[a])))w.push('Urgent steps came too late in your plan.');
+const m=cur?ATLAS[cur][0]:'',link=cur?m&&m+'/overview':CHEST[i];
+_f2();$('end').insertAdjacentHTML('beforeend','<h2>Your weak points</h2>'+(w.length?'<ul style="padding-left:20px">'+w.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p>None in this case.</p>')
++(link&&(last<70||w.length)?`<p><a style="color:var(--acc)" target="_blank" href="./index.html#/m/${link}">Read this topic in the Atlas →</a></p>`:'')
++(p.fu?`<h2>What if…</h2><details><summary>${p.fu[0]}</summary><p>${p.fu[1]}</p></details>`:''))};
+const _d2=draw;draw=function(){_d2();const bad=(v[1]<90)+(v[2]<90)+(v[0]>130||v[0]<45)+(v[3]>28),n=bad>1?2:(bad||v[1]<95||v[2]<94)?1:0;
+$('state').textContent=['● Stable','● Unwell','● Critical'][n]+' · MAP '+Math.round((v[1]+2*Math.round(v[1]*.6))/3);$('state').style.color=['#5cf2a5','#ffc857','#ff6b76'][n];
+$('torso').setAttribute('fill',['#3b82c4','#6b7f99','#8a6470'][n]);$('body').style.setProperty('--br',(60/Math.max(8,v[3])).toFixed(1)+'s')};
 function next(){scrollTo(0,0);if(exam){exam.n++;if(exam.n>=20)return result();go(...exam.q[exam.n])}else start()}
 function startExam(){const all=[];C.forEach((c,k)=>c.P.forEach((q,j)=>all.push([k,j])));all.sort(()=>Math.random()-.5);exam={q:all.slice(0,20),n:0,scores:[],end:Date.now()+40*60e3};go(...exam.q[0])}
 function result(){const s=exam.scores;exam=null;bar();$('topics').style.display='';$('end').hidden=false;$('end').innerHTML=`<h2>Exam result: ${Math.round(s.reduce((a,b)=>a+b,0)/20)}%</h2><p>Answered ${s.length}/20 · passed cases ${s.filter(x=>x>=70).length}</p>`;$('end').scrollIntoView()}
