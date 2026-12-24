@@ -202,7 +202,7 @@ function pick(n){order=order.includes(n)?order.filter(x=>x!=n):[...order,n];comm
 function finish(){const S=p.s.concat(p.T),K=p.s.length,good=order.filter(n=>n<K),traps=order.filter(n=>n>=K),pr=p.pr||p.s.map((x,n)=>n?2:1),pairs=good.length*(good.length-1)/2,inv=good.reduce((c,a,x)=>c+good.slice(x+1).filter(b=>pr[b]<pr[a]).length,0),ord=good.length/K*(pairs?1-inv/pairs:1),harm=used.filter(k=>p.bad[k]),dx=dxPick==p.dx;
 const pts=Math.max(0,(dx?30:0)+Math.round(good.length/K*32+ord*16)+(used.includes(cur?'x':'ecg')?6:0)+(t<=20?6:0)+(mine[p.dx]==2?10:0)-traps.length*12-harm.length*20);
 last=Math.min(100,pts);rec.n++;if(pts>=70)rec.w++;try{localStorage.setItem('bay3',JSON.stringify(rec))}catch(e){}const s=p.src||['PubMed search: '+D[p.dx]+' guideline','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(D[p.dx]+' guideline')];
-$('end').innerHTML=`<p><small>${p.src?'Source linked below. Not yet reviewed by a doctor.':'Not yet verified against a guideline or reviewed by a doctor.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Correct steps by priority</h2><ul style="padding-left:20px">${p.s.map((x,n)=>[pr[n],n,x]).sort((a,b)=>a[0]-b[0]).map(([q,n,x])=>`<li>${order.includes(n)?'✓':'✗'} <small>Priority ${q}</small> ${x}</li>`).join('')}</ul><small>Steps with the same priority can be done in any order.</small><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="next()">Next patient</button></p>`;draw()}
+$('end').innerHTML=`<p><small>${p.chk?'Key steps compared by AI with excerpts of the linked source (24 Dec 2026). Not reviewed by a doctor.':p.src?'Source linked below. Not yet reviewed by a doctor.':'Not yet verified against a guideline or reviewed by a doctor.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Correct steps by priority</h2><ul style="padding-left:20px">${p.s.map((x,n)=>[pr[n],n,x]).sort((a,b)=>a[0]-b[0]).map(([q,n,x])=>`<li>${order.includes(n)?'✓':'✗'} <small>Priority ${q}</small> ${x}</li>`).join('')}</ul><small>Steps with the same priority can be done in any order.</small><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="next()">Next patient</button></p>`;draw()}
 function draw(){['hr','bp','ox','rr'].forEach((id,n)=>$(id).textContent=n==1?v[1]+'/'+Math.round(v[1]*.6):n==2?v[2]+'%':v[n==0?0:3]);$('t').textContent=t;
 const sick=v[1]<95||v[2]<92;$('bp').className=v[1]<95?'alarm':'';$('ox').className=v[2]<92?'alarm':'';
 $('face').setAttribute('fill',sick?'#c9c3bd':'#e8b894');$('eyes').setAttribute('d',sick?'M24 34h9M47 34h9':'M27 33v3M53 33v3');$('mouth').setAttribute('d','M28 58q12-9 24 0');$('sweat').style.display=sick?'':'none';
@@ -390,6 +390,64 @@ Object.assign(WHY,{
 '16.3':['Tests can be negative; early referral matters.','Does not stop joint damage.','Not an infection.','Harm, and no lasting disease control.'],
 '16.4':['It is for inflammatory arthritis.','Diagnosis is usually clinical.','Harm outweighs benefit.','Weakens muscles and stiffens joints.'],
 '16.5':['Not first line.','Risks seeding an infected joint.','This is not gout.','Misses the triggering infection.']});
+[[14,0,[1,1,2,2],null,'She cannot keep any fluid down. What changes?','Give IV fluids and reassess.'],
+[14,1,[1,1,1,2],null,'BP falls and the abdomen distends. What changes?','Fulminant disease: critical care, escalate therapy and urgent surgical review.'],
+[14,2,[1,1,2,3],null,'IV steroids are not working after three days. What changes?','Rescue therapy or surgery, decided with the specialist team.'],
+[14,3,[1,2,3,3],null,'He already stopped eating gluten. What changes?','Tests may be falsely negative: supervised gluten challenge before testing.'],
+[14,4,[1,2,3,4],null,'He develops vomiting, distension and no flatus. What changes?','Think obstruction: urgent imaging and surgery.'],
+[15,0,[1,1,2,3],null,'He has severe kidney disease. What changes?','Avoid NSAIDs and adjust or avoid colchicine; a short steroid course may be used.'],
+[15,1,[1,1,2,2],null,'The joint is prosthetic. What changes?','Do not aspirate on the ward or start antibiotics if stable: refer to orthopaedics first.'],
+[15,2,[1,2,3,4],null,'She plans a pregnancy. What changes?','Methotrexate must be stopped beforehand; choose a compatible drug.'],
+[15,3,[1,2,2,3],null,'The knee locks and will not extend. What changes?','Consider a loose body or meniscal tear: image and refer.'],
+[15,4,[1,2,2,3],null,'His eye becomes red and painful. What changes?','Possible uveitis: same-day eye review.']].forEach(([k,j,pr,x,q,an])=>{const c=C[k].P[j];c.pr=pr;c.fu=[q,an]});
+Object.assign(WHY,{
+'17.1':['Usually viral.','Not shown to help.','Not needed for a typical case.','Low saturation needs admission.'],
+'17.2':['Distress can worsen obstruction.','Lying flat can compromise the airway.','Usually viral.','Can suppress breathing and hide fatigue.'],
+'17.3':['Can cause injury or block the airway.','Not indicated for simple febrile seizures.','Not needed after a simple seizure.','Distressing and does not prevent seizures.'],
+'17.4':['The bowel can lose its blood supply.','Can worsen obstruction.','Delay risks necrosis and perforation.','Does not reduce the intussusception.'],
+'17.5':['Unsafe in shock and delays antibiotics.','Treatment cannot wait.','Absorption is unreliable.','She can die within hours.'],
+'18.1':['Harmful to the fetus.','Risks stroke and seizures.','Can further reduce circulating volume.','Mother and fetus can deteriorate.'],
+'18.2':['Praevia must be excluded first.','A normal scan does not exclude abruption.','Bleeding can be hidden and severe.','Can worsen bleeding.'],
+'18.3':['Can provoke massive bleeding.','The placenta blocks the birth canal.','Further bleeding can be sudden.','Can increase bleeding.'],
+'18.4':['Early haemoglobin underestimates loss.','Stops uterine contraction support.','Bleeding continues unseen.','Hides deterioration.'],
+'18.5':['Delay risks tubal damage.','Misses ectopic pregnancy and affects drug choice.','Does not treat the causes.','Leads to reinfection.']});
+[[16,0,[1,1,2,3],null,'He has pauses in breathing. What changes?','Urgent breathing support and paediatric intensive care.'],
+[16,1,[1,1,2,2],null,'He is drooling, toxic and very quiet. What changes?','Think epiglottitis or tracheitis: keep him calm and get anaesthetic help for the airway.'],
+[16,2,[1,2,1,3],null,'The seizure lasts more than five minutes. What changes?','Give a benzodiazepine by local protocol and call for help.'],
+[16,3,[1,2,2,3],null,'He has peritonitis. What changes?','No enema: resuscitate and operate.'],
+[16,4,[1,1,1,2],null,'You cannot get IV access quickly. What changes?','Use the intraosseous route.'],
+[17,0,[1,1,2,3],null,'She has a seizure. What changes?','Eclampsia: airway, left lateral position, magnesium, control BP, then deliver once stable.'],
+[17,1,[1,1,2,3],null,'The fetus has died and she is bleeding heavily. What changes?','Stabilise the mother, correct clotting and deliver by the safest route.'],
+[17,2,[1,2,3,3],null,'Bleeding becomes heavy and she is unstable. What changes?','Emergency caesarean regardless of gestation.'],
+[17,3,[1,1,1,2],null,'The uterus is firm but bleeding continues. What changes?','Look for tears, retained tissue and clotting problems.'],
+[17,4,[1,2,3,4],null,'She has a fever and a tender pelvic mass. What changes?','Suspect tubo-ovarian abscess: admit for IV antibiotics and imaging.'],
+[18,0,[1,1,2,3],null,'The rash involves the tip of the nose. What changes?','Higher risk of eye disease: same-day ophthalmology.'],
+[18,1,[1,2,2,3],null,'Symptoms persist after two IM doses. What changes?','Refractory anaphylaxis: critical care and an adrenaline infusion by an experienced team.'],
+[18,2,[1,2,2,2],null,'Another doctor suggests restarting the drug later. What changes?','Never restart it; record the allergy clearly.'],
+[18,3,[1,2,2,3],null,'He has swollen, stiff joints in the morning. What changes?','Possible psoriatic arthritis: refer to rheumatology.'],
+[18,4,[1,2,2,2],null,'He has widespread thick crusts. What changes?','Crusted scabies: specialist care, combined treatment and strict contact precautions.'],
+[19,0,[1,2,3,3],null,'She says she has a plan and intends to act on it. What changes?','Same-day emergency psychiatric assessment; do not leave her alone.'],
+[19,1,[1,2,3,3],null,'He refuses admission and is putting himself in danger. What changes?','Assess under local mental health law.'],
+[19,2,[1,2,3,4],null,'He has had no response to two adequate trials. What changes?','Consider clozapine with specialist monitoring.'],
+[19,3,[1,2,1,3],null,'He has severe liver disease. What changes?','Use a shorter-acting benzodiazepine such as lorazepam.'],
+[19,4,[1,2,3,3],null,'She now has chest pain on exertion. What changes?','Reassess for a cardiac cause.']].forEach(([k,j,pr,x,q,an])=>{const c=C[k].P[j];c.pr=pr;c.fu=[q,an]});
+Object.assign(WHY,{
+'19.1':['Does not stop the virus.','Early treatment works best.','This is viral.','They can catch chickenpox.'],
+'19.2':['Does not treat airway or shock.','Risk of dangerous arrhythmia and high BP.','Standing can cause sudden collapse.','Too slow and not first line.'],
+'19.3':['Re-exposure can be fatal.','Damages skin that may recover.','Delay raises mortality.','Specialist care improves outcomes.'],
+'19.4':['Stopping can trigger a severe flare.','Not an infection.','Untrue and causes stigma.','Not a fungal disease.'],
+'19.5':['He will be reinfested.','Scabies is caused by a mite.','Masks signs and lets it spread.','Unneeded once treated.'],
+'20.1':['Asking does not plant the idea and finds risk.','Risk can rise without support.','Dependence, and it does not treat depression.','Treatable causes are missed.'],
+'20.2':['Can worsen mania.','Escalates conflict.','Unsafe while judgement is impaired.','Misses harm to self or others.'],
+'20.3':['Damages trust.','Misses a medical cause.','Delay worsens outcome.','Does not treat psychosis.'],
+'20.4':['Can precipitate Wernicke encephalopathy.','Can lower seizure threshold.','Does not treat withdrawal and can harm.','Sudden stopping can be fatal.'],
+'20.5':['Dismisses real distress.','Dependence and tolerance.','Invasive with no indication.','Avoidance keeps panic going.']});
+[[16,0,'NICE NG9: bronchiolitis','https://www.nice.org.uk/guidance/NG9/chapter/recommendations'],
+[18,1,'Resuscitation Council UK: anaphylaxis','https://www.resus.org.uk/anaphylaxis/'],
+[17,0,'NICE NG133: hypertension in pregnancy','https://www.nice.org.uk/guidance/NG133/chapter/recommendations'],
+[16,4,'Royal Children’s Hospital Melbourne: meningococcal disease','https://www.rch.org.au/clinicalguide/guideline_index/Acute_Meningococcal_Disease/'],
+[4,0,'NICE NG126: ectopic pregnancy','https://www.nice.org.uk/guidance/NG126/chapter/management-of-tubal-ectopic-pregnancy']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+C[4].P[0].s[4]='Check rhesus status; anti-D depends on gestation and current local policy';
 const ATLAS=[['heart'],['lungs'],['liver'],['stomach'],['intestines'],['kidneys'],['brain'],['spine'],['headneck'],['spleen'],['heart'],['brain'],['brain'],[''],['intestines'],[''],[''],[''],[''],['']];
 const CHEST=['heart/pathologies/acs','heart/pathologies/dissection','lungs/pathologies/pe','heart/pathologies/pericarditis','stomach/overview'];
 const _f2=finish;finish=function(){const K=p.s.length,first=used.findIndex(k=>A[k][0]=='Treat'),tested=used.findIndex(k=>A[k][0]=='Test'),w=[];
