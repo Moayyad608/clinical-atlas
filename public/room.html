@@ -202,7 +202,7 @@ function pick(n){order=order.includes(n)?order.filter(x=>x!=n):[...order,n];comm
 function finish(){const S=p.s.concat(p.T),K=p.s.length,good=order.filter(n=>n<K),traps=order.filter(n=>n>=K),pr=p.pr||p.s.map((x,n)=>n?2:1),pairs=good.length*(good.length-1)/2,inv=good.reduce((c,a,x)=>c+good.slice(x+1).filter(b=>pr[b]<pr[a]).length,0),ord=good.length/K*(pairs?1-inv/pairs:1),harm=used.filter(k=>p.bad[k]),dx=dxPick==p.dx;
 const pts=Math.max(0,(dx?30:0)+Math.round(good.length/K*32+ord*16)+(used.includes(cur?'x':'ecg')?6:0)+(t<=20?6:0)+(mine[p.dx]==2?10:0)-traps.length*12-harm.length*20);
 last=Math.min(100,pts);rec.n++;if(pts>=70)rec.w++;try{localStorage.setItem('bay3',JSON.stringify(rec))}catch(e){}const s=p.src||['PubMed search: '+D[p.dx]+' guideline','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(D[p.dx]+' guideline')];
-$('end').innerHTML=`<p><small>${p.src?'Guideline linked below. Not yet reviewed by a doctor.':'Not yet verified against a guideline or reviewed by a doctor.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Correct steps by priority</h2><ul style="padding-left:20px">${p.s.map((x,n)=>[pr[n],n,x]).sort((a,b)=>a[0]-b[0]).map(([q,n,x])=>`<li>${order.includes(n)?'✓':'✗'} <small>Priority ${q}</small> ${x}</li>`).join('')}</ul><small>Steps with the same priority can be done in any order.</small><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="next()">Next patient</button></p>`;draw()}
+$('end').innerHTML=`<p><small>${p.src?'Source linked below. Not yet reviewed by a doctor.':'Not yet verified against a guideline or reviewed by a doctor.'}</small></p><h2>${Math.min(100,pts)}/100 · ${D[p.dx]}</h2><p>${dx?'✓':'✗'} Diagnosis · ${t} min</p><p style="margin:8px 0">${p.pearl}</p><h2>Correct steps by priority</h2><ul style="padding-left:20px">${p.s.map((x,n)=>[pr[n],n,x]).sort((a,b)=>a[0]-b[0]).map(([q,n,x])=>`<li>${order.includes(n)?'✓':'✗'} <small>Priority ${q}</small> ${x}</li>`).join('')}</ul><small>Steps with the same priority can be done in any order.</small><p>Traps you chose: ${traps.map(n=>S[n]).join('; ')||'none'}</p><p><small>Clues not collected: ${Object.keys(p.f).filter(k=>!used.includes(k)).map(k=>A[k][1]).join(', ')||'none'}</small></p>${s?`<p>Source: <a style="color:var(--acc)" target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a></p>`:''}<p style="margin-top:10px"><button class="on" onclick="next()">Next patient</button></p>`;draw()}
 function draw(){['hr','bp','ox','rr'].forEach((id,n)=>$(id).textContent=n==1?v[1]+'/'+Math.round(v[1]*.6):n==2?v[2]+'%':v[n==0?0:3]);$('t').textContent=t;
 const sick=v[1]<95||v[2]<92;$('bp').className=v[1]<95?'alarm':'';$('ox').className=v[2]<92?'alarm':'';
 $('face').setAttribute('fill',sick?'#c9c3bd':'#e8b894');$('eyes').setAttribute('d',sick?'M24 34h9M47 34h9':'M27 33v3M53 33v3');$('mouth').setAttribute('d','M28 58q12-9 24 0');$('sweat').style.display=sick?'':'none';
@@ -263,6 +263,133 @@ Object.assign(WHY,{
 '4.3':['It is for uncontrolled variceal bleeding.','Most tears stop on their own.','Transfusion risk with no benefit.','Impairs clotting and irritates the mucosa.'],
 '4.4':['The drug causing the injury continues.','No indication for surgery.','It is a treatment for variceal bleeding.','Dark vomit can mean active bleeding.'],
 '4.5':['Acid suppression can mask a cancer and delay diagnosis.','Iron loss needs a cause found.','It cannot take tissue for diagnosis.','Delay lets the tumour advance.']});
+const ACG=['ACG 2021 upper GI bleeding guideline (PubMed)','https://pubmed.ncbi.nlm.nih.gov/33929377/'];
+[[2,0,[1,1,2,3],null,'She becomes hypotensive and confused. What changes?','This is severe cholangitis: organ support in critical care and biliary drainage as soon as possible.'],
+[2,1,[1,1,1,2],null,'She is too unwell for surgery and not improving. What changes?','Consider draining the gallbladder (percutaneous cholecystostomy).',['Review of cholecystitis and biliary pancreatitis (not a guideline)','https://pmc.ncbi.nlm.nih.gov/articles/PMC11513689']],
+[2,2,[1,1,2,2],null,'INR is rising and she is now confused. What changes?','Encephalopathy with coagulopathy: move to critical care and discuss urgently with a transplant centre.'],
+[2,3,[1,2,3,3],null,'She returns with fever and constant pain. What changes?','Think acute cholecystitis or cholangitis: admit, give antibiotics, image again.'],
+[2,4,[1,1,2,3],['Ultrasound to look for gallstones',2],'Fever and jaundice appear. What changes?','Think cholangitis: antibiotics and urgent ERCP.',['ACG 2024 acute pancreatitis guideline (record)','https://scholars.uky.edu/en/publications/american-college-of-gastroenterology-guidelines-management-of-acu/']],
+[3,0,[1,2,3,3],['Review anticoagulants and antiplatelets',2],'He rebleeds after endoscopic treatment. What changes?','Repeat endoscopy; if that fails, transcatheter embolisation.',ACG],
+[3,1,[1,2,2,3],['Watch for and treat encephalopathy',3],'Bleeding continues despite banding. What changes?','Temporary tamponade or stent as a bridge, and consider urgent TIPS.',['Baveno VII consensus (PMC)','https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/']],
+[3,2,[1,2,2,3],null,'He now has severe chest pain and neck crepitus after vomiting. What changes?','Think oesophageal rupture: nil by mouth, antibiotics, CT and urgent surgical review.',ACG],
+[3,3,[1,2,3,3],null,'She takes an anticoagulant for atrial fibrillation. What changes?','Review whether to pause it, weighing bleeding against stroke risk, and plan when to restart.'],
+[3,4,[1,2,2,3],null,'Staging shows spread to the liver. What changes?','Curative surgery is unlikely: the team discusses systemic treatment and symptom care.']].forEach(([k,j,pr,x,q,an,src])=>{const c=C[k].P[j];c.pr=x?[...pr,x[1]]:pr;if(x)c.s=[...c.s,x[0]];c.fu=[q,an];if(src)c.src=src});
+Object.assign(WHY,{
+'5.1':['She can rupture and bleed while you wait.','A missed ectopic can kill.','Delays care; pregnancy test and ultrasound come first.','Instability needs surgery.'],
+'5.2':['Pushing against a blockage risks perforation.','He needs admission and monitoring.','Does not decompress or treat the cause.','Adds volume above the obstruction.'],
+'5.3':['Wrong test, and insufflation risks perforation.','The appendix can perforate.','Can raise bowel pressure and cause perforation.','Delay increases perforation risk.'],
+'5.4':['Risk of perforation in acute inflammation.','Misses complications such as abscess.','Most cases settle without emergency surgery.','Not the time; fibre is for after recovery.'],
+'5.5':['Flow can be present in torsion; delay loses the ovary.','Misses a surgical emergency.','The problem is twisting, not infection.','A dusky ovary often recovers after detorsion.'],
+'6.1':['An obstructed infected kidney needs urgent drainage.','Do not break stones during active infection.','Fever persists until the kidney is drained.','Raises pressure behind the blockage.'],
+'6.2':['Raises potassium further.','It keeps potassium high.','Arrhythmia can occur before tomorrow.','Too slow for dangerous hyperkalaemia.'],
+'6.3':['Fills a bladder that cannot empty.','Makes more urine with no way out.','Drain first; decide on surgery later.','The bladder stays obstructed.'],
+'6.4':['Does not speed passage and can worsen pain.','No benefit without infection.','Most small stones pass or are treated less invasively.','Dehydration favours new stones.'],
+'6.5':['Missing it can be fatal.','Raising pressure can worsen the bleeding.','He needs emergency vascular care now.','Makes bleeding worse.']});
+[[4,0,[1,1,1,2],['Check rhesus status, give anti-D if needed',3],'She is stable, with a small unruptured ectopic and low hCG. What changes?','Methotrexate or expectant care may be options, only with reliable follow-up.'],
+[4,1,[1,1,2,2],null,'Pain becomes constant, with fever and a rising lactate. What changes?','Suspect strangulation: urgent surgery.'],
+[4,2,[1,1,2,3],null,'CT shows an appendix abscess and he is stable. What changes?','Antibiotics and drainage first; decide on surgery later.'],
+[4,3,[1,2,2,3],null,'He develops generalised guarding and rigidity. What changes?','Think perforation with peritonitis: resuscitate and urgent surgery.'],
+[4,4,[1,2,2,3],['Pregnancy test',1],'She is pregnant. What changes?','Torsion still needs urgent surgery; involve obstetrics.'],
+[5,0,[1,1,2,3],null,'He stays hypotensive despite fluids. What changes?','Septic shock: vasopressors, critical care and immediate drainage.'],
+[5,1,[1,2,2,3],['Repeat potassium and monitor glucose',3],'The ECG shows a sine-wave pattern. What changes?','Pre-arrest: give calcium at once, attach pads, call for urgent dialysis.'],
+[5,2,[1,2,2,3],null,'There is blood at the urethral opening after pelvic trauma. What changes?','Do not pass a urethral catheter; get urology and consider a suprapubic catheter.'],
+[5,3,[1,2,2,3],null,'He develops fever and rigors. What changes?','Infected obstructed kidney: antibiotics and urgent decompression.'],
+[5,4,[1,1,1,2],null,'He becomes unresponsive with no pulse. What changes?','Start resuscitation with massive transfusion; a senior decides whether repair is still appropriate.']].forEach(([k,j,pr,x,q,an])=>{const c=C[k].P[j];c.pr=x?[...pr,x[1]]:pr;if(x)c.s=[...c.s,x[0]];c.fu=[q,an]});
+Object.assign(WHY,{
+'7.1':['Antiplatelets can worsen the bleeding.','A sentinel bleed missed can rebleed fatally.','CT comes first; LP follows if CT does not answer.','Anticoagulation worsens haemorrhage.'],
+'7.2':['Antibiotics must not wait for a scan.','Delay raises death and disability.','Too weak to reach the meninges reliably.','Shock needs fluids; manage them carefully.'],
+'7.3':['Bleeding must be excluded first.','Can reduce blood flow to threatened brain.','Loses the time window for reperfusion.','Imaging is needed immediately.'],
+'7.4':['Not needed for typical attacks without red flags.','Poor effect and risk of dependence.','There is no clot to treat.','Causes medication-overuse headache.'],
+'7.5':['Makes the bleed much worse.','Impairs platelets and can enlarge the bleed.','Too slow if he takes warfarin; rapid reversal is needed.','He can deteriorate quickly.'],
+'8.1':['Delay can leave permanent bladder and bowel damage.','Does not relieve nerve compression.','Too late for an emergency.','Hides retention without treating the cause.'],
+'8.2':['Can injure an unstable spine.','Cannot show the cord.','Steroids usually should not wait; seek advice first if lymphoma is possible.','Weakness can become permanent.'],
+'8.3':['No red flags to justify it.','Slows recovery; stay active.','Little benefit on its own.','Invasive and not first line.'],
+'8.4':['No emergency features; most improve.','Delays recovery.','Harm and dependence outweigh benefit.','Not shown to help.'],
+'8.5':['Loses the chance to identify the organism.','He can become paralysed while waiting.','Needs IV therapy and monitoring.','Does not treat infection.']});
+[[6,0,[1,2,2,2],null,'The CT is normal but the story is still typical. What changes?','Do a lumbar puncture, or CT angiography on senior advice; a normal CT does not always close the case.'],
+[6,1,[1,1,1,2],['Dexamethasone with the first antibiotic dose',1],'A non-blanching rash spreads and BP falls. What changes?','Think meningococcal sepsis: aggressive resuscitation, critical care, and no lumbar puncture.'],
+[6,2,[1,2,3,3],['Swallow screen before food or drink',4],'He woke up with the symptoms. What changes?','Onset is unknown: advanced imaging may still select him for reperfusion.'],
+[6,3,[1,2,2,3],null,'She has aura and takes a combined pill. What changes?','Stop the oestrogen-containing pill because of stroke risk, and arrange another method.'],
+[6,4,[1,2,2,3],null,'His consciousness drops suddenly. What changes?','Secure the airway, repeat CT and call neurosurgery at once.'],
+[7,0,[1,2,2,3],null,'MRI is not available in this hospital. What changes?','Transfer urgently; do not wait until morning.'],
+[7,1,[1,1,2,3],['Protect the stomach and monitor glucose on steroids',3],'There is no known cancer. What changes?','Still image and treat urgently, then look for the primary; discuss steroids first if lymphoma is possible.'],
+[7,2,[1,2,2,3],null,'He is 72 with weight loss and night pain. What changes?','These are red flags: investigate for cancer or infection.'],
+[7,3,[1,2,3,3],null,'Foot drop appears and worsens. What changes?','Progressive weakness needs urgent MRI and surgical referral.'],
+[7,4,[1,1,2,3],null,'He develops new leg weakness. What changes?','Emergency surgical decompression.']].forEach(([k,j,pr,x,q,an])=>{const c=C[k].P[j];c.pr=x?[...pr,x[1]]:pr;if(x)c.s=[...c.s,x[0]];c.fu=[q,an]});
+Object.assign(WHY,{
+'9.1':['Can trigger complete airway obstruction.','Lying flat can close the airway.','Leaving the airway unsecured in a scanner is dangerous.','He can obstruct at home.'],
+'9.2':['The pus needs draining.','Does not drain the abscess or cover well enough.','Most need drainage and antibiotics only.','This is a bacterial collection.'],
+'9.3':['No benefit for a viral infection.','Radiation with no indication.','She can drink and be managed at home.','No indication.'],
+'9.4':['Commonly causes a widespread rash here.','The enlarged spleen can rupture.','Only for rupture.','Not of proven routine benefit.'],
+'9.5':['The airway can close quickly.','Lying flat can obstruct the airway.','Too slow for a spreading deep infection.','Risks bleeding and losing the airway.'],
+'10.1':['An unstable patient should not go to the scanner.','Dilutes clotting; blood is needed.','He can bleed to death before then.','Misses a life-threatening injury.'],
+'10.2':['Restricts breathing and invites pneumonia.','No infection to prevent.','No indication in a stable simple fracture.','Leads to collapse and pneumonia.'],
+'10.3':['Most kidney injuries are managed without surgery.','Needs assessment and imaging.','Does not assess the injury.','Can worsen bleeding and kidney injury.'],
+'10.4':['Stable patients are usually managed without surgery.','Delayed bleeding can occur.','Trends reveal hidden bleeding.','Raises early bleeding risk.'],
+'10.5':['Unneeded needle risks injury when stable.','The size of the leak is unknown.','Can turn it into a tension pneumothorax.','Restricts breathing and does not treat air.']});
+[[8,0,[1,1,2,3],null,'She stops moving air and SpO₂ falls. What changes?','Emergency airway now, including front-of-neck access if intubation fails.'],
+[8,1,[1,1,1,2],null,'He develops drooling and neck swelling. What changes?','Suspect deep neck space infection: secure the airway first, then image.'],
+[8,2,[1,2,2,2],null,'Now there is fever, tender neck nodes, exudate and no cough. What changes?','Bacterial infection is more likely: score or swab before deciding on antibiotics.'],
+[8,3,[1,2,2,2],null,'He has sudden left upper abdominal pain and feels faint. What changes?','Think splenic rupture: resuscitate and call surgery.'],
+[8,4,[1,1,2,3],null,'Intubation is impossible. What changes?','Surgical airway without delay.'],
+[9,0,[1,1,2,3],null,'He responds to blood and CT shows a contained injury. What changes?','Non-operative care or embolisation may be possible with close monitoring.'],
+[9,1,[1,2,2,3],null,'He is 80 with several fractured ribs. What changes?','Higher risk: admit, stronger or regional analgesia and breathing support.'],
+[9,2,[1,2,3,3],null,'He becomes unstable. What changes?','Resuscitate and go to embolisation or surgery.'],
+[9,3,[1,2,3,3],null,'CT shows active bleeding but she is stable. What changes?','Refer for angioembolisation.'],
+[9,4,[1,2,3,4],null,'The pneumothorax is very small and he stays well. What changes?','Observation with a repeat film may be enough, without a drain.']].forEach(([k,j,pr,x,q,an])=>{const c=C[k].P[j];c.pr=pr;c.fu=[q,an]});
+Object.assign(WHY,{
+'11.1':['Unassessed cardioversion can dislodge clot.','It does not give adequate stroke protection.','Does not terminate atrial fibrillation.','Stroke is the main preventable harm.'],
+'11.2':['Vagal manoeuvres and drugs come first if stable.','Not first line for a regular narrow tachycardia.','No indication for anticoagulation here.','The rhythm must be recorded.'],
+'11.3':['Can cause collapse and arrest.','Delays shock in an unstable patient.','Shock first; correct electrolytes alongside.','He can arrest while being watched.'],
+'11.4':['Iodine first can fuel more hormone production.','She must be made euthyroid first.','Misses a treatable and dangerous disease.','Adds more thyroid hormone.'],
+'11.5':['No arrhythmia to treat.','No shockable rhythm.','Organic causes must be excluded.','Dependence risk without treating the cause.'],
+'12.1':['A clear trigger and quick recovery do not need it.','This is not epilepsy.','No conduction disease shown.','Not appropriate for simple faints.'],
+'12.2':['Lowers standing pressure further.','Worsens low volume.','Misses the cause and the falls risk.','Raises the risk of another fall.'],
+'12.3':['Slows the heart further.','Can worsen block and hypotension.','He can arrest before then.','Can worsen the block.'],
+'12.4':['Dropping preload can cause collapse.','Dangerous with symptomatic severe stenosis.','Exertional syncope is a warning sign.','Sudden vasodilation can be dangerous.'],
+'12.5':['Glucose takes a minute and must come first.','He can aspirate.','Deepens the hypoglycaemia.','It can recur; find the cause.']});
+[[10,0,[1,2,2,3],null,'He becomes hypotensive with this rhythm. What changes?','Urgent synchronised cardioversion.'],
+[10,1,[1,2,3,4],null,'She has severe asthma. What changes?','Adenosine can cause bronchospasm: verapamil is usually preferred if the rhythm is clearly SVT.'],
+[10,2,[1,2,3,3],null,'He loses his pulse. What changes?','Cardiac arrest: start CPR and defibrillate.'],
+[10,3,[1,2,2,3],null,'She is pregnant. What changes?','Choose the antithyroid drug by trimester, with specialist and obstetric care.'],
+[10,4,[1,2,2,3],null,'She is 60 with cardiac risk factors and a first episode. What changes?','Do not assume panic: ECG and troponin first.'],
+[11,0,[1,1,1,2],null,'It happened during exercise, with a family history of sudden death. What changes?','Cardiac red flags: urgent cardiology and no sport until assessed.'],
+[11,1,[1,2,2,2],null,'She hit her head and takes an anticoagulant. What changes?','Get an urgent CT head.'],
+[11,2,[1,2,2,3],null,'Potassium is very high. What changes?','Treat the hyperkalaemia first; the block may reverse.'],
+[11,3,[1,2,2,3],null,'He is frail and high risk for open surgery. What changes?','Discuss transcatheter valve replacement (TAVI).'],
+[11,4,[1,2,3,4],null,'There is no IV access. What changes?','Give intramuscular glucagon while getting access.']].forEach(([k,j,pr,x,q,an])=>{const c=C[k].P[j];c.pr=pr;c.fu=[q,an]});
+Object.assign(WHY,{
+'13.1':['Sedation can deepen delirium and hide the cause.','Sudden confusion is not dementia until proven.','Sepsis treatment cannot wait.','She needs inpatient care.'],
+'13.2':['Can cause osmotic demyelination.','The likely cause continues.','Lowers sodium further.','Misses a reversible cause.'],
+'13.3':['Fluids come first; potassium must be checked.','Insulin can drop potassium dangerously.','Not needed in most cases.','Needs IV treatment and close monitoring.'],
+'13.4':['It reverses benzodiazepines, not opioids.','Naloxone can wear off before the opioid.','Breathing comes first.','Further depresses breathing.'],
+'13.5':['Increases bleeding.','The haematoma can expand.','Dangerous with a mass effect.','Misses a surgically treatable cause.'],
+'14.1':['Can dislodge the clot.','The clot can extend or embolise.','This is not an infection.','Reserved for those who cannot be anticoagulated.'],
+'14.2':['This is infection, not clot.','No sign of necrotising infection.','Does not reach deep skin.','Untreated infection spreads.'],
+'14.3':['Reduces blood flow further.','Compresses a limb with no supply.','The limb can be lost within hours.','Numb, ischaemic skin burns easily.'],
+'14.4':['Surgery must not wait for imaging.','Too weak and too slow.','Masks progression.','Does nothing for dead tissue.'],
+'14.5':['Lowers perfusion pressure.','Rising pain is the warning sign.','Pulse loss is very late.','It adds external pressure; split it now.']});
+[[12,0,[1,1,1,2],null,'BP stays low despite adequate fluids. What changes?','Septic shock: vasopressors and critical care.'],
+[12,1,[1,1,2,2],null,'She starts seizing. What changes?','Severe symptomatic hyponatraemia: give hypertonic saline boluses with close sodium checks.'],
+[12,2,[1,2,2,2],null,'Potassium is low before insulin starts. What changes?','Replace potassium first and delay insulin.'],
+[12,3,[1,2,3,3],null,'He uses a long-acting opioid. What changes?','Sedation can return: naloxone infusion and longer observation.'],
+[12,4,[1,1,2,2],null,'The bleed is small and he is neurologically well. What changes?','Observation with repeat imaging may be chosen by neurosurgery.'],
+[13,0,[1,2,3,4],null,'Ultrasound is delayed by several hours. What changes?','Start interim anticoagulation if bleeding risk allows.'],
+[13,1,[1,1,2,2],null,'Pain is far worse than the skin suggests. What changes?','Suspect necrotising infection: urgent surgical review.'],
+[13,2,[1,1,1,2],null,'The foot is paralysed, numb and mottled with fixed staining. What changes?','The limb may be unsalvageable: senior vascular decision about amputation.'],
+[13,3,[1,1,1,2],null,'CT is offered but he is deteriorating. What changes?','Do not wait: go to theatre.'],
+[13,4,[1,1,2,3],null,'He is unconscious and cannot report pain. What changes?','Measure compartment pressures.']].forEach(([k,j,pr,x,q,an])=>{const c=C[k].P[j];c.pr=pr;c.fu=[q,an]});
+Object.assign(WHY,{
+'15.1':['No benefit in viral illness.','Invasive with no indication.','Fluids are the main treatment.','Radiation with no indication.'],
+'15.2':['Can trap toxin in the bowel.','It drives the infection.','Does not kill spores; wash with soap and water.','Raises the risk of recurrence.'],
+'15.3':['Infection must be tested for, without undue delay.','Can precipitate toxic megacolon.','Can worsen the flare.','Medical therapy comes first unless complicated.'],
+'15.4':['Tests can become falsely negative.','Misses the cause of the deficiency.','Misses a specific treatable disease.','Hides symptoms and leaves damage.'],
+'15.5':['Delays a cancer diagnosis.','Bleeding and anaemia need investigation.','The tumour can advance.','Masks a change in bowel habit.'],
+'16.1':['Starting without flare cover can worsen the attack.','Not needed unless infection is suspected.','Not for an acute flare.','Serious side effects.'],
+'16.2':['Can worsen joint infection.','Can stop the organism being identified.','The joint can be destroyed quickly.','Does not treat infection.'],
+'16.3':['Tests can be negative; early referral matters.','Does not stop joint damage.','Not an infection.','Harm, and no lasting disease control.'],
+'16.4':['It is for inflammatory arthritis.','Diagnosis is usually clinical.','Harm outweighs benefit.','Weakens muscles and stiffens joints.'],
+'16.5':['Not first line.','Risks seeding an infected joint.','This is not gout.','Misses the triggering infection.']});
 const ATLAS=[['heart'],['lungs'],['liver'],['stomach'],['intestines'],['kidneys'],['brain'],['spine'],['headneck'],['spleen'],['heart'],['brain'],['brain'],[''],['intestines'],[''],[''],[''],[''],['']];
 const CHEST=['heart/pathologies/acs','heart/pathologies/dissection','lungs/pathologies/pe','heart/pathologies/pericarditis','stomach/overview'];
 const _f2=finish;finish=function(){const K=p.s.length,first=used.findIndex(k=>A[k][0]=='Treat'),tested=used.findIndex(k=>A[k][0]=='Test'),w=[];
