@@ -7,6 +7,7 @@ import { Beside, assign, useArticles } from '../components/Beside'
 import { PROCEDURES } from '../data/sectionImages'
 import { useTopicImages } from '../lib/topic'
 import { Study } from '../components/Study'
+import { COMPLICATIONS } from '../data/complications'
 
 export function Pathologies({ m, sub }: { m: OrganClinicalModule; sub?: string }) {
   const p = m.pathologies.find(x => x.id === sub) ?? m.pathologies[0]
@@ -59,6 +60,13 @@ export function Pathologies({ m, sub }: { m: OrganClinicalModule; sub?: string }
         <p className="secret mt-4 rounded-xl border-l-4 border-ok bg-ok/10 px-4 py-3"><strong>Gold standard:</strong> <Hl text={p.diagnostics.goldStandard} /></p>
       </section>
       </Beside>
+
+      {COMPLICATIONS[`${m.id}/${p.id}`] && (
+        <section>
+          <H2>Complications</H2>
+          <Panel className="secret"><ul className="space-y-2">{COMPLICATIONS[`${m.id}/${p.id}`].map(c => <li key={c.text} className="flex gap-2"><span>{c.text}</span> <a href={c.url} target="_blank" rel="noreferrer" className="shrink-0 text-sm text-brand underline">source</a></li>)}</ul><p className="mt-3 text-sm text-muted">StatPearls. Not yet reviewed by a doctor.</p></Panel>
+        </section>
+      )}
 
       <Beside key={`${p.id}-tx`} images={pics.tx}>
       <section id="tx" className="secret">

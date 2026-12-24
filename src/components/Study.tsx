@@ -1,4 +1,5 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
+import { t } from '../lib/i18n'
 import type { DifferentialRow } from '../types/clinical'
 
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ block: 'start' })
@@ -9,7 +10,7 @@ export function Study({ children }: { children: ReactNode }) {
   return (
     <div className={recall ? 'recall space-y-8' : 'space-y-8'} onClick={reveal}>
       <div className="sticky z-20 -mx-1 flex gap-2 overflow-x-auto border-b border-line bg-bg px-1 py-2" style={{ top: 'calc(env(safe-area-inset-top, 0px) + var(--head, 0px))' }}>
-        <button aria-pressed={recall} onClick={() => setRecall(!recall)} className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold ${recall ? 'bg-accent text-bg' : 'bg-ink text-bg'}`}>{recall ? 'Show all' : 'Test myself'}</button>
+        <button aria-pressed={recall} onClick={() => setRecall(!recall)} className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold ${recall ? 'bg-accent text-bg' : 'bg-ink text-bg'}`}>{recall ? t('Show all', 'اعرض الكل') : t('Test myself', 'اختبر نفسي')}</button>
         {[['def', 'Definition'], ['why', 'Causes'], ['mech', 'Mechanism'], ['dx', 'Diagnosis'], ['tx', 'Treatment']].map(([id, t]) => (
           <button key={id} onClick={() => go(id)} className="shrink-0 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm">{t}</button>
         ))}

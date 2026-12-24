@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
+import { t } from './i18n'
 
 export const TABS = [
-  { id: 'overview', label: 'Overview' }, { id: 'approach', label: 'Bedside approach' }, { id: 'pathologies', label: 'Pathologies' },
-  { id: 'compare', label: 'Compare' }, { id: 'pearls', label: 'Pearls and traps' }, { id: 'practice', label: 'Practice cases' },
-  { id: 'images', label: 'Image atlas' }, { id: 'references', label: 'References' }
+  { id: 'overview', label: t('Overview', 'نظرة عامة') }, { id: 'approach', label: t('Bedside approach', 'عند السرير') }, { id: 'pathologies', label: t('Pathologies', 'الأمراض') },
+  { id: 'compare', label: t('Compare', 'مقارنة') }, { id: 'pearls', label: t('Pearls and traps', 'نصائح وفخاخ') }, { id: 'practice', label: t('Practice cases', 'حالات تدريب') },
+  { id: 'images', label: t('Image atlas', 'الصور') }, { id: 'references', label: t('References', 'المراجع') }
 ] as const
 export type TabId = (typeof TABS)[number]['id']
 export type Route = { page: 'home' } | { page: 'module'; id: string; tab: TabId; sub?: string }
