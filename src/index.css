@@ -20,3 +20,13 @@ body { @apply bg-bg font-sans text-ink antialiased; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 @keyframes trace { to { stroke-dashoffset: 0; } }
 .trace { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: trace 2.4s ease-out forwards; }
+
+/* reading comfort and motion */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+body { background-image: radial-gradient(900px 380px at 50% -120px, rgb(var(--brand) / .14), transparent); background-repeat: no-repeat; }
+main img { transition: transform .25s; } main img:hover { transform: scale(1.03); }
+@supports (animation-timeline: scroll()) {
+  body::after { content: ""; position: fixed; inset: env(safe-area-inset-top, 0px) 0 auto; height: 3px; background: rgb(var(--accent)); transform-origin: left; animation: read linear both; animation-timeline: scroll(); z-index: 60; }
+  @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
