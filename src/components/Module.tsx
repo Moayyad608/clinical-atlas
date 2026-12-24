@@ -9,6 +9,7 @@ import { Pearls } from '../tabs/Pearls'
 import { Practice } from '../tabs/Practice'
 import { Images } from '../tabs/Images'
 import { References } from '../tabs/References'
+import { WhoAmI } from './Study'
 
 export function Module({ m, tab, sub }: { m: OrganClinicalModule; tab: TabId; sub?: string }) {
   return (
@@ -22,11 +23,11 @@ export function Module({ m, tab, sub }: { m: OrganClinicalModule; tab: TabId; su
             className={`-mb-px shrink-0 border-b-[3px] px-3.5 py-2.5 text-sm font-medium ${t.id === tab ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink'}`}>{t.label}</a>
         ))}
       </div>
-      <div className="mt-8" role="tabpanel">
+      <div key={`${m.id}-${tab}`} className="rise mt-8" role="tabpanel">
         {tab === 'overview' && <Overview m={m} />}
         {tab === 'approach' && <Approach m={m} />}
         {tab === 'pathologies' && <Pathologies m={m} sub={sub} />}
-        {tab === 'compare' && <Compare m={m} />}
+        {tab === 'compare' && <><WhoAmI key={m.id} rows={m.differentials.rows} /><Compare m={m} /></>}
         {tab === 'pearls' && <Pearls m={m} />}
         {tab === 'practice' && <Practice m={m} sub={sub} />}
         {tab === 'images' && <Images m={m} sub={sub} />}
