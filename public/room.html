@@ -490,6 +490,76 @@ C[6].P[1].fu[1]+=' Routine dexamethasone is not given for meningococcal disease.
 [10,1,'Resuscitation Council UK 2026: adult tachyarrhythmia algorithm','https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf'],
 [10,2,'Resuscitation Council UK 2026: adult tachyarrhythmia algorithm','https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf'],
 [13,0,'NICE NG158: venous thromboembolic diseases','https://www.nice.org.uk/guidance/ng158/chapter/recommendations']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[13,1,'NICE NG141: cellulitis and erysipelas','https://www.nice.org.uk/guidance/ng141/chapter/Recommendations'],
+[13,2,'RCEMLearning: acute limb ischaemia','https://www.rcemlearning.co.uk/modules/acute-limb-ischaemia/lessons/definitive-management/'],
+[13,3,'BOA standard (BOAST): necrotising soft tissue infection','https://www.boa.ac.uk/asset/27AE9381%2D5BE5%2D446B%2D82D7D69CD6FF6529'],
+[13,4,'BOA standard (BOAST): compartment syndrome','https://www.boa.ac.uk/asset/2A3DBE24%2DB921%2D4395%2D92631F3BE3160528'],
+[15,1,'Review of bone and joint infections: septic arthritis','https://pmc.ncbi.nlm.nih.gov/articles/PMC6303448']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[5,4,1,'NICE NG156: abdominal aortic aneurysm','https://www.nice.org.uk/guidance/NG156/chapter/recommendations'],
+[4,3,1,'NICE NG147: diverticular disease','https://www.nice.org.uk/guidance/NG147/chapter/recommendations'],
+[5,3,1,'NICE NG118: renal and ureteric stones','https://www.nice.org.uk/guidance/ng118/chapter/rationale-and-impact'],
+[0,4,1,'NICE CG184: reflux and dyspepsia','https://www.nice.org.uk/guidance/CG184/chapter/recommendations'],
+[3,3,1,'NICE CG184: reflux and dyspepsia','https://www.nice.org.uk/guidance/CG184/chapter/recommendations'],
+[3,4,0,'GPnotebook summary of NICE referral guidance','https://gpnotebook.com/pages/gastroenterology/nice-guidance-management-of-dyspepsia-in-adults-in-primary-care-summary-section'],
+[1,2,1,'MSD Manual: tension pneumothorax','https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/tension-pneumothorax'],
+[2,3,1,'NICE CG188: gallstone disease','https://www.nice.org.uk/guidance/CG188/chapter/recommendations'],
+[2,0,1,'Nature Reviews: acute cholangitis','https://www.nature.com/articles/nrgastro.2009.126']].forEach(([k,j,ok,n,u])=>{const c=C[k].P[j];c.src=[n,u];if(ok)c.chk=1});
+{const c=C[3].P[3];c.s=c.s.map(x=>x=='Test for H. pylori'?'Test for H. pylori (breath or stool test needs 2 weeks off the PPI)':x)}
+[[6,0,'NICE NG228: subarachnoid haemorrhage','https://www.nice.org.uk/guidance/NG228/chapter/recommendations'],
+[6,4,'AHA/ASA 2026 intracerebral haemorrhage guideline','https://professional.heart.org/en/science-news/-/media/8F84B030E42A48F5A56370793520727F.ashx'],
+[19,1,'NICE CG185 public information: mania treatment','https://www.nice.org.uk/guidance/cg185/ifp/chapter/Treatment-for-mania-or-hypomania'],
+[19,3,'NICE CG100: acute alcohol withdrawal','https://www.nice.org.uk/guidance/cg100/chapter/Recommendations']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+{const c=C[6].P[4];c.s=c.s.map(x=>x=='Lower BP carefully'?'Lower systolic BP smoothly, usually to 130–140 mmHg':x)}
+[[11,0,'ACC summary of the 2018 ESC syncope guidelines','https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2018/04/04/14/28/2018-esc-guidelines-for-syncope'],
+[11,1,'ACC summary of the 2018 ESC syncope guidelines','https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2018/04/04/14/28/2018-esc-guidelines-for-syncope'],
+[11,2,'Resuscitation Council UK 2025: adult bradyarrhythmia algorithm','https://www.resus.org.uk/sites/default/files/2025-10/Adult%20bradyarrhythmia%202025.pdf'],
+[14,1,'NICE NG199: Clostridioides difficile infection','https://www.nice.org.uk/guidance/NG199/chapter/recommendations'],
+[15,0,'NICE NG219: gout','https://www.nice.org.uk/guidance/NG219/chapter/rationale-and-impact'],
+[15,3,'NICE NG226: osteoarthritis','https://www.nice.org.uk/guidance/ng226/chapter/Recommendations']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[18,3,1,'NICE CG153: psoriasis','https://nice.org.uk/guidance/CG153/chapter/key-priorities-for-implementation'],
+[18,0,1,'HSE Ireland: shingles','https://hse.ie/eng/services/list/2/gp/antibiotic-prescribing/conditions-and-treatments/skin-soft-tissue/shingles'],
+[18,4,1,'NHS England: scabies pathway','https://www.england.nhs.uk/wp-content/uploads/2026/10/prn02557-viii-pharmacy-first-scabies-prescribing-pathway.pdf'],
+[18,2,1,'Review: Stevens-Johnson syndrome and TEN','https://pmc.ncbi.nlm.nih.gov/articles/PMC7307670'],
+[14,2,0,'NICE NG130: ulcerative colitis','https://www.nice.org.uk/guidance/NG130/chapter/recommendations']].forEach(([k,j,ok,n,u])=>{const c=C[k].P[j];c.src=[n,u];if(ok)c.chk=1});
+{const c=C[18].P[4];c.s=c.s.map(x=>x=='Permethrin'?'Permethrin, two applications 7 days apart':x)}
+[[15,2,'NICE NG100: rheumatoid arthritis','https://nice.org.uk/guidance/NG100/chapter/recommendations'],
+[17,4,'Melbourne Sexual Health Centre: pelvic inflammatory disease','https://www.mshc.org.au/health-professionals/treatment-guidelines/pelvic-inflammatory-disease-treatment-guidelines'],
+[16,3,'Royal Children’s Hospital Melbourne: intussusception','https://www.rch.org.au/clinicalguide/guideline_index/Intussusception_Guideline/'],
+[12,1,'Gloucestershire Hospitals NHS: hyponatraemia','https://gloshospitals.nhs.uk/documents/2049/Hyponatraemia.pdf']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[7,2,'NICE NG59: low back pain and sciatica','https://www.nice.org.uk/guidance/ng59/chapter/Recommendations'],
+[7,3,'NICE NG59: low back pain and sciatica','https://www.nice.org.uk/guidance/ng59/chapter/Recommendations'],
+[6,3,'NICE CG150: headaches','https://www.nice.org.uk/guidance/CG150/chapter/1-Guidance'],
+[10,0,'NICE NG196: atrial fibrillation','https://www.nice.org.uk/guidance/ng196/resources/algorithms-for-atrial-fibrillation-diagnosis-and-management-pdf-9082104877'],
+[19,4,'NICE CG113 public information: panic disorder','https://www.nice.org.uk/guidance/cg113/ifp/chapter/What-treatments-should-I-be-offered-for-panic-disorder']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[8,2,'NICE NG84: acute sore throat','https://www.nice.org.uk/guidance/NG84/chapter/recommendations'],
+[14,3,'NICE NG20: coeliac disease','https://www.nice.org.uk/guidance/ng20/chapter/Recommendations'],
+[12,3,'NHS Specialist Pharmacy Service: reversing opioid overdose','https://sps.nhs.uk/articles/reversing-an-adult-opioid-overdose-with-naloxone/'],
+[14,4,'NICE CG131 (2011, older guideline): colorectal cancer diagnosis and staging','https://ncbi.nlm.nih.gov/books/n/nicecg131/pdf']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[19,0,'NICE NG222: depression in adults','https://www.nice.org.uk/guidance/ng222/chapter/recommendations/'],
+[9,3,'WSES 2020 guidelines: liver trauma','https://pmc.ncbi.nlm.nih.gov/articles/PMC7106618'],
+[9,2,'WSES-AAST guidelines: kidney trauma','https://pmc.ncbi.nlm.nih.gov/articles/PMC6886230'],
+[8,3,'NHS Borders: glandular fever','https://rightdecisions.scot.nhs.uk/borders-ref-help-toolkit/ear-nose-and-throat/throat/glandular-fever']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[5,2,1,'NICE CG97 as summarised by Patient.info: acute urinary retention','https://patient.info/doctor/acute-urinary-retention'],
+[11,3,1,'Editorial on the 2025 ESC/EACTS valvular heart disease guidelines','https://www.revespcardiol.org/index.php/en-insights-into-the-2025-esceacts-guidelin-articulo-S1885585725003548'],
+[14,0,0,'NICE CG84: gastroenteritis (written for children under 5)','https://www.nice.org.uk/guidance/cg84/chapter/recommendations']].forEach(([k,j,ok,n,u])=>{const c=C[k].P[j];c.src=[n,u];if(ok)c.chk=1});
+[[12,4,'Royal College of Physicians: head injury after a fall','https://rcp.ac.uk/improving-care/national-clinical-audits/falls-and-fragility-fracture-audit-programme-fffap/national-audit-of-inpatient-falls-naif/post-fall-medical-examination-a-guide-for-inpatient-settings/secondary-survey-head'],
+[19,2,'NICE CG178: psychosis and schizophrenia','https://www.nice.org.uk/Guidance/CG178/chapter/recommendations'],
+[12,0,'NICE NG253: suspected sepsis','https://www.nice.org.uk/guidance/NG253/chapter/managing-suspected-sepsis']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+[[7,4,1,'British Orthopaedic Association article: spinal infection','https://www.boa.ac.uk/asset/E369DB07-D9F7-4D36-BE5E002676020CDB'],
+[8,1,1,'Royal Victorian Eye and Ear Hospital: peritonsillar abscess (2019)','https://eyeandear.org.au/wp-content/uploads/2021/11/Peri-Tonsillar-Abscess-Quinsy-Clinical-Practice-Guideline.pdf'],
+[8,4,1,'Case report with management priorities (not a guideline): Ludwig angina','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13482192/'],
+[9,1,1,'North Bristol NHS: chest injury advice','https://www.nbt.nhs.uk/our-services/a-z-services/emergency-zone/ed-miu-patient-informationtt-information/chest-injury-advice'],
+[9,4,1,'BMJ Open 2024 trial protocol: traumatic pneumothorax (not a guideline)','https://pmc.ncbi.nlm.nih.gov/articles/PMC11191772'],
+[10,3,1,'NHS Dumfries and Galloway: thyrotoxicosis','https://www.rightdecisions.scot.nhs.uk/dgrefhelp-nhs-dumfries-galloway/endocrinology/thyrotoxicosis'],
+[10,4,0,'NICE CG113: panic disorder','https://www.nice.org.uk/guidance/cg113']].forEach(([k,j,ok,n,u])=>{const c=C[k].P[j];c.src=[n,u];if(ok)c.chk=1});
+[[0,0,'ACC summary of the 2025 acute coronary syndromes guideline','https://acc.org/latest-in-cardiology/journal-scans/2025/02/27/17/01/acc-aha-issue-new-acute-coronary-syndromes-guideline'],
+[1,0,'BTS/SIGN acute asthma algorithm (2019)','https://rightdecisions.scot.nhs.uk/asthma-pathway-bts-nice-sign-sign-244/managing-acute-asthma/management-of-acute-asthma-in-adults/asthma-management-algorithms-for-adults/management-of-acute-asthma-in-adults-in-hospital'],
+[1,1,'Review: oxygen and treatment in COPD exacerbation','https://pmc.ncbi.nlm.nih.gov/articles/pmid/36367032'],
+[1,4,'NICE NG250: pneumonia','https://www.nice.org.uk/guidance/NG250/chapter/recommendations'],
+[3,0,'NICE CG141: upper GI bleeding','https://www.nice.org.uk/guidance/cg141/chapter/1-Guidance'],
+[3,1,'ESGE 2022: variceal bleeding','https://pubmed.ncbi.nlm.nih.gov/36174643']].forEach(([k,j,n,u])=>{const c=C[k].P[j];c.src=[n,u];c.chk=1});
+C[1].P[3].s=C[1].P[3].s.map(x=>x=='Sit up and give oxygen'?'Sit up; give oxygen if saturation is low':x);
+C[3].P[0].s=C[3].P[0].s.map(x=>x=='High-dose PPI infusion'?'High-dose PPI infusion after endoscopic haemostasis':x);
 const ATLAS=[['heart'],['lungs'],['liver'],['stomach'],['intestines'],['kidneys'],['brain'],['spine'],['headneck'],['spleen'],['heart'],['brain'],['brain'],[''],['intestines'],[''],[''],[''],[''],['']];
 const CHEST=['heart/pathologies/acs','heart/pathologies/dissection','lungs/pathologies/pe','heart/pathologies/pericarditis','stomach/overview'];
 const _f2=finish;finish=function(){const K=p.s.length,first=used.findIndex(k=>A[k][0]=='Treat'),tested=used.findIndex(k=>A[k][0]=='Test'),w=[];
